@@ -633,7 +633,7 @@ async function* parseSSE(body, extract) {
   }
 }
 
-async function streamLLM({ settings, system, user, maxTokens=4096, signal }) {
+async function* streamLLM({ settings, system, user, maxTokens=4096, signal }) {
   const provider = PROVIDERS[settings.activeProvider];
   if (!provider) throw new Error("Unknown provider: " + settings.activeProvider);
   const apiKey = settings.apiKeys[settings.activeProvider];
