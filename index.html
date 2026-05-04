@@ -1,25 +1,22 @@
 <!doctype html>
-<html lang="bg">
+<html lang="bg" class="">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Книжен Кабинет · AI Author Studio</title>
+<title>Manuscript · Author Studio</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script>
   tailwind.config = {
+    darkMode: 'class',
     theme: {
       extend: {
         fontFamily: {
           sans: ['Inter', 'system-ui', 'sans-serif'],
           serif: ['Lora', 'Georgia', 'serif'],
           mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-        },
-        colors: {
-          ink: { 950:'#0b1020', 900:'#101631', 800:'#171f3d', 700:'#222a4f', 600:'#2e3866', 500:'#445087' },
-          gold: { 50:'#fbf7eb', 100:'#f4ecc9', 200:'#e9d995', 300:'#dcc15e', 400:'#cfa838', 500:'#b8902a', 600:'#8c6b1f', 700:'#664e17' },
         }
       }
     }
@@ -27,39 +24,72 @@
 </script>
 <style>
   html, body, #root { height: 100%; }
-  body { background: radial-gradient(1200px 800px at 80% -10%, #1a2350 0%, #0b1020 60%, #07091a 100%); color: #e6e9f4; }
+  html { background: #fbfaf7; }
+  html.dark { background: #0e0e10; }
+  body { color: #1a1a1a; background: #fbfaf7; }
+  html.dark body { color: #e8e8e8; background: #0e0e10; }
+
+  ::selection { background: #1a1a1a; color: #fbfaf7; }
+  html.dark ::selection { background: #e8e8e8; color: #0e0e10; }
+
   .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-  .scroll-thin::-webkit-scrollbar-thumb { background: #2e3866; border-radius: 4px; }
-  .scroll-thin::-webkit-scrollbar-thumb:hover { background: #445087; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #e0ddd4; border-radius: 4px; }
+  html.dark .scroll-thin::-webkit-scrollbar-thumb { background: #2a2a2c; }
   .scroll-thin::-webkit-scrollbar-track { background: transparent; }
-  .prose-write { font-family: 'Lora', Georgia, serif; font-size: 18px; line-height: 1.7; letter-spacing: 0.005em; }
-  .prose-write::placeholder { color: #6b7299; font-style: italic; }
-  .gold-rule { background: linear-gradient(90deg, transparent, #cfa838, transparent); height: 1px; }
-  .glow-gold { box-shadow: 0 0 0 1px rgba(207,168,56,.35), 0 8px 30px -8px rgba(207,168,56,.25); }
-  .chip { display:inline-flex; align-items:center; gap:.35rem; padding:.15rem .5rem; border-radius:9999px; font-size:11px; font-weight:500; }
-  .ring-gold { box-shadow: 0 0 0 1px rgba(207,168,56,.5) inset; }
-  details > summary { list-style: none; cursor: pointer; }
-  details > summary::-webkit-details-marker { display: none; }
-  .fade-in { animation: fade .25s ease-out both; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .prose-write { font-family: 'Lora', Georgia, serif; font-size: 18px; line-height: 1.75; letter-spacing: 0.005em; }
+  .prose-write::placeholder { color: #b0aca0; font-style: italic; font-weight: 300; }
+  html.dark .prose-write::placeholder { color: #5a5a5e; }
+
+  textarea { caret-color: #1a1a1a; }
+  html.dark textarea { caret-color: #e8e8e8; }
+
+  .fade-in { animation: fade .2s ease-out both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
   .blink { animation: blink 1s steps(2) infinite; }
-  @keyframes blink { to { opacity: .3 } }
-  .stream-cursor::after { content: "▍"; color: #cfa838; margin-left:1px; animation: blink 1s steps(2) infinite; }
-  .markdown h1{font-size:1.4rem;font-weight:700;margin:.6rem 0 .4rem}
-  .markdown h2{font-size:1.15rem;font-weight:700;margin:.6rem 0 .3rem;color:#e9d995}
-  .markdown h3{font-size:1rem;font-weight:600;margin:.5rem 0 .2rem;color:#dcc15e}
-  .markdown p{margin:.4rem 0;line-height:1.55}
+  @keyframes blink { to { opacity: .25 } }
+  .stream-cursor::after { content: "▍"; color: #1a1a1a; margin-left: 1px; animation: blink 1s steps(2) infinite; opacity:.4 }
+  html.dark .stream-cursor::after { color: #e8e8e8; }
+
+  /* Markdown rendering */
+  .markdown h1{font-size:1.25rem;font-weight:600;margin:.7rem 0 .4rem;letter-spacing:-0.01em}
+  .markdown h2{font-size:1.05rem;font-weight:600;margin:.6rem 0 .3rem}
+  .markdown h3{font-size:.95rem;font-weight:600;margin:.5rem 0 .2rem}
+  .markdown p{margin:.4rem 0;line-height:1.6}
   .markdown ul{margin:.3rem 0 .3rem 1.1rem;list-style:disc}
   .markdown ol{margin:.3rem 0 .3rem 1.3rem;list-style:decimal}
   .markdown li{margin:.15rem 0}
-  .markdown code{background:#171f3d;padding:1px 5px;border-radius:4px;font-family:JetBrains Mono,monospace;font-size:.85em}
-  .markdown blockquote{border-left:3px solid #cfa838;padding-left:.7rem;margin:.5rem 0;color:#cdd2e8;font-style:italic}
-  .markdown strong{color:#f4ecc9}
-  .markdown em{color:#dcc15e}
-  .markdown hr{border:0;border-top:1px solid #2e3866;margin:.6rem 0}
-  .diff-add{background:rgba(80,180,120,.15);color:#b6f0c8;text-decoration:none;padding:0 2px;border-radius:2px}
-  .diff-del{background:rgba(220,90,90,.15);color:#ffb6b6;text-decoration:line-through;padding:0 2px;border-radius:2px}
-  textarea { caret-color: #cfa838; }
+  .markdown code{background:#f0ede5;padding:1px 5px;border-radius:3px;font-family:JetBrains Mono,monospace;font-size:.85em}
+  html.dark .markdown code{background:#23232a}
+  .markdown blockquote{border-left:2px solid #d4d4cc;padding-left:.7rem;margin:.5rem 0;color:#555;font-style:italic}
+  html.dark .markdown blockquote{border-color:#3a3a3e;color:#9a9a9a}
+  .markdown strong{font-weight:600}
+  .markdown em{font-style:italic}
+  .markdown hr{border:0;border-top:1px solid #e5e3dc;margin:.6rem 0}
+  html.dark .markdown hr{border-color:#2a2a2c}
+  .markdown pre{background:#f0ede5;padding:.6rem;border-radius:4px;overflow:auto}
+  html.dark .markdown pre{background:#1a1a1c}
+
+  .diff-add{background:rgba(45,106,63,.12);color:#2d6a3f;text-decoration:none;padding:0 2px;border-radius:2px}
+  .diff-del{background:rgba(139,45,45,.12);color:#8b2d2d;text-decoration:line-through;padding:0 2px;border-radius:2px}
+  html.dark .diff-add{background:rgba(120,200,140,.12);color:#a8e0b8}
+  html.dark .diff-del{background:rgba(220,140,140,.12);color:#e8b0b0}
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Hairline borders that adapt */
+  .hr { border-color: #e9e6dd; }
+  html.dark .hr { border-color: #232326; }
+
+  /* Chip — minimal */
+  .chip { display:inline-flex; align-items:center; gap:.3rem; padding:.1rem .45rem; border-radius:3px; font-size:11px; font-weight:500; line-height:1.4; }
+
+  /* Subtle focus ring */
+  input:focus, textarea:focus, select:focus { outline: none; }
+  .focus-line { transition: border-color .15s ease; }
+  .focus-line:focus { border-color: #1a1a1a; }
+  html.dark .focus-line:focus { border-color: #e8e8e8; }
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -73,171 +103,143 @@
 const { useState, useEffect, useRef, useMemo, useReducer, useCallback, createContext, useContext } = React;
 
 /* ============================================================
-   I18N — Bulgarian + English UI strings
+   I18N
 ============================================================ */
 const I18N = {
   bg: {
-    appTitle: "Книжен Кабинет",
-    appSubtitle: "AI Авторски Студио",
-    chapters: "Глави", book: "Книга", agents: "Агенти",
+    appTitle: "Manuscript",
+    chapters: "Глави", book: "Книга",
     workflow: "Протокол", export: "Експорт", settings: "Настройки",
     save: "Запази", saved: "Запазено", saving: "Запазване…",
-    newChapter: "Нова глава", rename: "Преименувай", delete: "Изтрий",
-    keyImage: "Ключов образ", status: "Статус", score: "Оценка",
-    rawNotes: "Сурови бележки", draft: "Чернова", history: "История",
-    runAgent: "Стартирай агент", running: "Работи…", stop: "Спри",
-    devEditor: "Редактор · Структура",
-    lineEditor: "Редактор · Изречения",
-    betaReader: "Бета Читател",
-    hookOptimizer: "Захват · Отваряне",
-    marketing: "Маркетинг",
-    continuity: "Континуитет",
+    newChapter: "Нова глава", delete: "Изтрий",
+    keyImage: "Ключов образ", status: "Статус",
+    rawNotes: "Бележки", draft: "Чернова", history: "История",
+    runAgent: "Стартирай", running: "Работи…", stop: "Спри",
+    devEditor: "Редактор", lineEditor: "Изречения", betaReader: "Читатели",
+    hookOptimizer: "Захват", marketing: "Маркетинг", continuity: "Континуитет",
     voice: "Глас", voiceFingerprint: "Гласов отпечатък",
     sensory: "Сетивност", clichesOK: "Без клишета",
-    apiKey: "Anthropic API ключ", model: "Модел",
+    apiKey: "API ключ", model: "Модел", provider: "Провайдър",
     language: "Език", theme: "Тема",
-    setupTitle: "Добре дошъл, Авторе",
-    setupBlurb: "Това е твоята писателска студио. Постави твоя Anthropic API ключ за да активираш петте агента.",
-    apiKeyHelp: "Ключът се пази локално в браузъра ти. Не се изпраща никъде освен към Anthropic.",
+    setupTitle: "Manuscript",
+    setupBlurb: "Тиха писателска студия с шест AI редактора. Свържи API ключ за да започнеш.",
+    apiKeyHelp: "Ключът се пази локално в браузъра. Не се изпраща никъде освен към избрания провайдър.",
     start: "Започни",
     statusDraft: "Чернова", statusInProgress: "В процес", statusDone: "Готово", statusIdea: "Идея",
-    wordCount: "думи", readTime: "мин четене",
+    wordCount: "думи", readTime: "мин",
     selectChapter: "Избери глава отляво или създай нова",
     overall: "Общо", pacing: "Темпо", character: "Персонаж", prose: "Стил",
     strengths: "Силни страни", improvements: "Подобрения", oneAction: "Едно действие",
-    runOn: "Стартирай върху",
-    fullChapter: "Цяла глава", selectionOnly: "Избран текст", openingOnly: "Само отварянето",
-    writePrompt: "Започни да пишеш… или използвай Стъпка 1 от Протокола за свободно писане.",
-    notesPrompt: "Сурови бележки, фрагменти, спомени…",
-    needText: "Няма текст за анализ.",
+    fullChapter: "Цяла глава", openingOnly: "Отварянето",
+    writePrompt: "Започни да пишеш…",
+    notesPrompt: "Бележки, фрагменти, спомени…",
     error: "Грешка",
     persona1: "Читател изгубил родител",
     persona2: "Духовен търсач",
     persona3: "Литературен критик",
-    wouldContinue: "Би ли продължил?",
-    questions: "Въпроси които възникват",
-    reaction: "Емоционална реакция",
-    backCover: "Задна корица", socialMedia: "Социални мрежи", prPitch: "PR Питч", amazonSeo: "Amazon SEO",
+    wouldContinue: "Би ли продължил",
+    questions: "Въпроси",
+    reaction: "Реакция",
+    backCover: "Задна корица", socialMedia: "Социални", prPitch: "PR Питч", amazonSeo: "Amazon SEO",
     freeWrite: "Свободно писане", freeWriteStart: "Старт 15 мин",
     promptIdea: "Подсказка",
     confirmDelete: "Сигурен ли си?",
     addBook: "Нова книга", bookTitle: "Заглавие", genre: "Жанр",
-    sceneOpening: "Отваряща сцена", coreScene: "Сърцевина",
-    voiceMatch: "Съвпадение с гласа",
-    noKey: "Няма API ключ — отвори Настройки",
-    runLast: "Стартирай отново последния агент",
-    workflowSteps: ["Свободно писане", "Централен образ", "Отваряща сцена", "Сърцевина", "Редакция", "Четене на глас"],
-    pipeline: "Пълен пайплайн",
-    runPipeline: "Стартирай всички агенти",
-    pipelineDesc: "Ще пусне Continuity → DevEditor → LineEditor → BetaReader последователно.",
+    voiceMatch: "Съвпадение",
+    noKey: "Няма ключ",
+    workflowSteps: ["Свободно писане", "Централен образ", "Отваряща сцена", "Сърцевина", "Редакция", "Четене"],
     chooseDepth: "Дълбочина",
-    depthQuick: "Бърз преглед", depthFocused: "Фокусиран", depthDeep: "Дълбок редакционен",
+    depthQuick: "Бързо", depthFocused: "Фокус", depthDeep: "Дълбоко",
     revertDraft: "Възстанови",
-    diffView: "Сравнение",
-    appendChapter: "Добави към главата",
+    diffView: "Промени",
+    apply: "Приложи",
     copyToClipboard: "Копирай",
-    copied: "Копирано!",
-    exportMd: "Експорт като Markdown",
-    exportManuscript: "Експорт целия ръкопис",
-    chapterScores: "Оценки на главите",
+    copied: "Копирано",
+    exportMd: "Главата като Markdown",
+    exportManuscript: "Целият ръкопис",
     addChapter: "Добави глава",
-    customAgent: "Питай агента",
+    customAgent: "Питай",
     customAgentPlaceholder: "Питай каквото и да е за този текст…",
     welcomeQuote: "Книгата вече е написана. Нашата задача е само да я чуем.",
-    loadingModels: "Зареждане…",
-    nothingYet: "Все още нищо. Стартирай агент за обратна връзка.",
-    last: "последно",
-    inputTokens: "вход", outputTokens: "изход",
+    nothingYet: "Все още нищо.",
     closePanel: "Затвори",
-    bookOverview: "Преглед на книгата",
-    progress: "Напредък",
     totalWords: "общо думи",
-    chaptersDone: "готови глави",
-    avgScore: "средна оценка",
+    chaptersDone: "готови",
+    avgScore: "оценка",
+    light: "Светла", dark: "Тъмна",
+    activeProvider: "Активен провайдър",
+    keyStored: "Запазен",
+    customModel: "Друг модел",
   },
   en: {
-    appTitle: "Author Studio",
-    appSubtitle: "AI Author Workshop",
-    chapters: "Chapters", book: "Book", agents: "Agents",
+    appTitle: "Manuscript",
+    chapters: "Chapters", book: "Book",
     workflow: "Protocol", export: "Export", settings: "Settings",
     save: "Save", saved: "Saved", saving: "Saving…",
-    newChapter: "New chapter", rename: "Rename", delete: "Delete",
-    keyImage: "Key image", status: "Status", score: "Score",
-    rawNotes: "Raw notes", draft: "Draft", history: "History",
-    runAgent: "Run agent", running: "Running…", stop: "Stop",
-    devEditor: "Developmental Editor",
-    lineEditor: "Line Editor",
-    betaReader: "Beta Reader",
-    hookOptimizer: "Hook Optimizer",
-    marketing: "Marketing",
-    continuity: "Continuity",
+    newChapter: "New chapter", delete: "Delete",
+    keyImage: "Key image", status: "Status",
+    rawNotes: "Notes", draft: "Draft", history: "History",
+    runAgent: "Run", running: "Running…", stop: "Stop",
+    devEditor: "Editor", lineEditor: "Lines", betaReader: "Readers",
+    hookOptimizer: "Hook", marketing: "Marketing", continuity: "Continuity",
     voice: "Voice", voiceFingerprint: "Voice fingerprint",
-    sensory: "Sensory density", clichesOK: "Cliché-clean",
-    apiKey: "Anthropic API key", model: "Model",
+    sensory: "Sensory", clichesOK: "Cliché-clean",
+    apiKey: "API key", model: "Model", provider: "Provider",
     language: "Language", theme: "Theme",
-    setupTitle: "Welcome, Author",
-    setupBlurb: "This is your writing studio. Paste your Anthropic API key to activate the five agents.",
-    apiKeyHelp: "Key stays in your browser. Sent only to Anthropic.",
+    setupTitle: "Manuscript",
+    setupBlurb: "A quiet writing studio with six AI editors. Connect an API key to begin.",
+    apiKeyHelp: "Key stays in your browser. Sent only to the selected provider.",
     start: "Start",
     statusDraft: "Draft", statusInProgress: "In progress", statusDone: "Done", statusIdea: "Idea",
-    wordCount: "words", readTime: "min read",
-    selectChapter: "Pick a chapter on the left or create one.",
+    wordCount: "words", readTime: "min",
+    selectChapter: "Pick a chapter on the left or create one",
     overall: "Overall", pacing: "Pacing", character: "Character", prose: "Prose",
     strengths: "Strengths", improvements: "Improvements", oneAction: "One action",
-    runOn: "Run on",
-    fullChapter: "Full chapter", selectionOnly: "Selection", openingOnly: "Opening",
-    writePrompt: "Start writing… or use Step 1 of the Protocol for a free-write.",
+    fullChapter: "Full chapter", openingOnly: "Opening",
+    writePrompt: "Start writing…",
     notesPrompt: "Raw notes, fragments, memories…",
-    needText: "No text to analyze.",
     error: "Error",
     persona1: "Reader who lost a parent",
     persona2: "Spiritual seeker",
     persona3: "Literary critic",
-    wouldContinue: "Would they keep reading?",
-    questions: "Questions raised",
-    reaction: "Emotional reaction",
-    backCover: "Back cover", socialMedia: "Social media", prPitch: "PR pitch", amazonSeo: "Amazon SEO",
+    wouldContinue: "Would they keep reading",
+    questions: "Questions",
+    reaction: "Reaction",
+    backCover: "Back cover", socialMedia: "Social", prPitch: "PR pitch", amazonSeo: "Amazon SEO",
     freeWrite: "Free-write", freeWriteStart: "Start 15 min",
     promptIdea: "Prompt",
     confirmDelete: "Are you sure?",
     addBook: "New book", bookTitle: "Title", genre: "Genre",
-    sceneOpening: "Opening scene", coreScene: "Core",
     voiceMatch: "Voice match",
-    noKey: "No API key — open Settings",
-    runLast: "Re-run last agent",
-    workflowSteps: ["Free-write", "Central image", "Opening scene", "Core", "Edit", "Read aloud"],
-    pipeline: "Full pipeline",
-    runPipeline: "Run all agents",
-    pipelineDesc: "Runs Continuity → Dev Editor → Line Editor → Beta Reader in sequence.",
+    noKey: "No key",
+    workflowSteps: ["Free-write", "Central image", "Opening", "Core", "Edit", "Read aloud"],
     chooseDepth: "Depth",
-    depthQuick: "Quick scan", depthFocused: "Focused", depthDeep: "Deep editorial",
+    depthQuick: "Quick", depthFocused: "Focus", depthDeep: "Deep",
     revertDraft: "Restore",
     diffView: "Diff",
-    appendChapter: "Append to chapter",
+    apply: "Apply",
     copyToClipboard: "Copy",
-    copied: "Copied!",
-    exportMd: "Export as Markdown",
-    exportManuscript: "Export full manuscript",
-    chapterScores: "Chapter scores",
+    copied: "Copied",
+    exportMd: "Chapter as Markdown",
+    exportManuscript: "Full manuscript",
     addChapter: "Add chapter",
-    customAgent: "Ask the agent",
+    customAgent: "Ask",
     customAgentPlaceholder: "Ask anything about this text…",
     welcomeQuote: "The book is already written. Our task is simply to listen.",
-    loadingModels: "Loading…",
-    nothingYet: "Nothing yet. Run an agent for feedback.",
-    last: "last",
-    inputTokens: "in", outputTokens: "out",
+    nothingYet: "Nothing yet.",
     closePanel: "Close",
-    bookOverview: "Book overview",
-    progress: "Progress",
     totalWords: "total words",
-    chaptersDone: "chapters done",
-    avgScore: "avg score",
+    chaptersDone: "done",
+    avgScore: "score",
+    light: "Light", dark: "Dark",
+    activeProvider: "Active provider",
+    keyStored: "Saved",
+    customModel: "Custom model",
   }
 };
 
 /* ============================================================
-   Seed data — the four books from the spec
+   Seed
 ============================================================ */
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -247,88 +249,92 @@ const SEED_BOOKS = [
     title: "Сърца в облаците",
     titleEn: "Hearts in the Clouds",
     genre: "Духовен мемоар",
-    status: "writing",
     voiceFingerprint: "",
     marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" },
     chapters: [
-      { id:uid(), number:0,  title:"Пролог · Мухата",            keyImage:"Духът напуска тялото като муха",      status:"done",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:1,  title:"Глава 1 · Вратата",          keyImage:"Последният дъх, Пурша, градината",     status:"done",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:2,  title:"Глава 2 · Камъкът",          keyImage:"Сърце от камък в хавайска долина",     status:"done",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:3,  title:"Глава 3 · Алена",             keyImage:"Едно 'А' разлика от Елена",            status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:4,  title:"Глава 4 · Пиратът",           keyImage:"Шаманът в Баия — добре дошъл у дома", status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:5,  title:"Глава 5 · Цветята",           keyImage:"Първата картина след 7 години",        status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:6,  title:"Глава 6 · Откраднатото",      keyImage:"Лас Вегас — последните й вещи",        status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:7,  title:"Глава 7 · Картината",         keyImage:"Florida — нарисувана преди пътуването",status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:8,  title:"Глава 8 · Телефонът",         keyImage:"Приятелят, Facebook, обаждането",      status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:9,  title:"Глава 9 · Шосето",            keyImage:"Индианката, цигуларят, ножът",         status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:10, title:"Глава 10 · Рускинят с цигулката", keyImage:"Музика в изоставен магазин в Аризона", status:"idea", draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:11, title:"Глава 11 · София",            keyImage:"Родният град на стена в Америка",      status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:12, title:"Глава 12 · Florida",          keyImage:"Това е моят дом",                       status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
-      { id:uid(), number:13, title:"Епилог · Сърцата",            keyImage:"Тя никога не е тръгвала",              status:"idea",  draft:"", rawNotes:"", scores:null, history:[], reactions:[] },
+      { id:uid(), number:0,  title:"Пролог · Мухата",            keyImage:"Духът напуска тялото като муха",      status:"done",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:1,  title:"Глава 1 · Вратата",          keyImage:"Последният дъх, Пурша, градината",     status:"done",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:2,  title:"Глава 2 · Камъкът",          keyImage:"Сърце от камък в хавайска долина",     status:"done",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:3,  title:"Глава 3 · Алена",             keyImage:"Едно 'А' разлика от Елена",            status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:4,  title:"Глава 4 · Пиратът",           keyImage:"Шаманът в Баия — добре дошъл у дома", status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:5,  title:"Глава 5 · Цветята",           keyImage:"Първата картина след 7 години",        status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:6,  title:"Глава 6 · Откраднатото",      keyImage:"Лас Вегас — последните й вещи",        status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:7,  title:"Глава 7 · Картината",         keyImage:"Florida — нарисувана преди пътуването",status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:8,  title:"Глава 8 · Телефонът",         keyImage:"Приятелят, Facebook, обаждането",      status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:9,  title:"Глава 9 · Шосето",            keyImage:"Индианката, цигуларят, ножът",         status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:10, title:"Глава 10 · Рускинят с цигулката", keyImage:"Музика в изоставен магазин в Аризона", status:"idea", draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:11, title:"Глава 11 · София",            keyImage:"Родният град на стена в Америка",      status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:12, title:"Глава 12 · Florida",          keyImage:"Това е моят дом",                       status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
+      { id:uid(), number:13, title:"Епилог · Сърцата",            keyImage:"Тя никога не е тръгвала",              status:"idea",  draft:"", rawNotes:"", scores:null, history:[] },
     ]
   },
-  {
-    id: "instr",
-    title: "Инструкция за употреба на Човека",
-    titleEn: "Instruction Manual for the Human",
-    genre: "Сатирична литература",
-    status: "complete",
-    voiceFingerprint: "",
-    marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" },
-    chapters: []
-  },
-  {
-    id: "noir",
-    title: "Nautilus Noir",
-    titleEn: "Nautilus Noir",
-    genre: "Литературен трилър",
-    status: "writing",
-    voiceFingerprint: "",
-    marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" },
-    chapters: []
-  },
-  {
-    id: "signs",
-    title: "Как се научих да следвам знаците",
-    titleEn: "How I Learned to Follow the Signs",
-    genre: "Практически мемоар",
-    status: "concept",
-    voiceFingerprint: "",
-    marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" },
-    chapters: []
-  }
+  { id: "instr", title: "Инструкция за употреба на Човека", titleEn: "Instruction Manual for the Human", genre: "Сатирична литература", voiceFingerprint: "", marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" }, chapters: [] },
+  { id: "noir",  title: "Nautilus Noir",                    titleEn: "Nautilus Noir",                    genre: "Литературен трилър",  voiceFingerprint: "", marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" }, chapters: [] },
+  { id: "signs", title: "Как се научих да следвам знаците", titleEn: "How I Learned to Follow the Signs",genre: "Практически мемоар", voiceFingerprint: "", marketing: { backCover: "", social: "", prPitch: "", amazonSeo: "" }, chapters: [] }
 ];
 
 /* ============================================================
-   Storage
+   Storage with migration from v1
 ============================================================ */
-const STORE_KEY = "bookedit.v1";
-const loadStore = () => {
+const STORE_KEY = "bookedit.v2";
+const OLD_KEY = "bookedit.v1";
+
+function loadStore() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch { return null; }
-};
-const saveStore = (state) => {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-};
+    if (raw) return JSON.parse(raw);
+    // Migrate from v1
+    const old = localStorage.getItem(OLD_KEY);
+    if (old) {
+      const o = JSON.parse(old);
+      if (o.books) {
+        return {
+          books: o.books,
+          activeBookId: o.activeBookId,
+          activeChapterId: o.activeChapterId,
+          settings: {
+            language: o.settings?.language || "bg",
+            theme: "light",
+            activeProvider: "anthropic",
+            apiKeys: { anthropic: o.settings?.apiKey || "", openai: "", google: "", openrouter: "" },
+            models: {
+              anthropic: o.settings?.model || "claude-sonnet-4-6",
+              openai: "gpt-4.1",
+              google: "gemini-2.5-flash",
+              openrouter: "anthropic/claude-sonnet-4.6",
+            }
+          },
+          agentResults: o.agentResults || {},
+          lastAgent: o.lastAgent || null,
+        };
+      }
+    }
+  } catch {}
+  return null;
+}
+const saveStore = (state) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
 
 const initialState = (() => {
-  const stored = loadStore();
-  if (stored && stored.books) return stored;
+  const s = loadStore();
+  if (s) return s;
   return {
     books: SEED_BOOKS,
     activeBookId: SEED_BOOKS[0].id,
     activeChapterId: SEED_BOOKS[0].chapters[0]?.id || null,
     settings: {
-      apiKey: "",
-      model: "claude-sonnet-4-6",
       language: "bg",
-      streaming: true,
+      theme: "light",
+      activeProvider: "anthropic",
+      apiKeys: { anthropic: "", openai: "", google: "", openrouter: "" },
+      models: {
+        anthropic: "claude-sonnet-4-6",
+        openai: "gpt-4.1",
+        google: "gemini-2.5-flash",
+        openrouter: "anthropic/claude-sonnet-4.6",
+      }
     },
     lastAgent: null,
-    agentResults: {}, // keyed by chapterId -> { agentName: result }
+    agentResults: {},
   };
 })();
 
@@ -353,7 +359,7 @@ function reducer(state, action) {
         if (b.id !== state.activeBookId) return b;
         const next = [...b.chapters];
         const number = (next[next.length-1]?.number ?? -1) + 1;
-        const newCh = { id: uid(), number, title: action.title || `Глава ${number}`, keyImage:"", status:"idea", draft:"", rawNotes:"", scores:null, history:[], reactions:[] };
+        const newCh = { id: uid(), number, title: action.title || `Chapter ${number}`, keyImage:"", status:"idea", draft:"", rawNotes:"", scores:null, history:[] };
         next.push(newCh);
         return { ...b, chapters: next };
       });
@@ -383,17 +389,21 @@ function reducer(state, action) {
       return { ...state, books };
     }
     case "ADD_BOOK": {
-      const newBook = { id: uid(), title: action.title, titleEn: action.title, genre: action.genre, status: "writing", voiceFingerprint:"", marketing:{backCover:"",social:"",prPitch:"",amazonSeo:""}, chapters: [] };
+      const newBook = { id: uid(), title: action.title, titleEn: action.title, genre: action.genre || "", voiceFingerprint:"", marketing:{backCover:"",social:"",prPitch:"",amazonSeo:""}, chapters: [] };
       return { ...state, books: [...state.books, newBook], activeBookId: newBook.id, activeChapterId: null };
     }
     case "SET_SETTINGS":
       return { ...state, settings: { ...state.settings, ...action.patch } };
+    case "SET_API_KEY": {
+      return { ...state, settings: { ...state.settings, apiKeys: { ...state.settings.apiKeys, [action.provider]: action.key } } };
+    }
+    case "SET_PROVIDER_MODEL": {
+      return { ...state, settings: { ...state.settings, models: { ...state.settings.models, [action.provider]: action.model } } };
+    }
     case "SET_AGENT_RESULT": {
       const cur = state.agentResults[action.chapterId] || {};
       return { ...state, agentResults: { ...state.agentResults, [action.chapterId]: { ...cur, [action.agent]: action.result } }, lastAgent: action.agent };
     }
-    case "SET_LAST_AGENT":
-      return { ...state, lastAgent: action.agent };
     default: return state;
   }
 }
@@ -415,13 +425,9 @@ function sensoryDensity(text) {
   };
   const counts = {};
   let total = 0;
-  for (const [k, re] of Object.entries(buckets)) {
-    counts[k] = (t.match(re) || []).length;
-    total += counts[k];
-  }
+  for (const [k, re] of Object.entries(buckets)) { counts[k] = (t.match(re) || []).length; total += counts[k]; }
   const words = wc(text);
-  const density = words ? +(total / words * 100).toFixed(1) : 0;
-  return { counts, total, words, density };
+  return { counts, total, words, density: words ? +(total / words * 100).toFixed(1) : 0 };
 }
 
 const CLICHES = [
@@ -440,8 +446,7 @@ function mdToHtml(s) {
   const inline = (t) => esc(t)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/_([^_]+)_/g, '<em>$1</em>');
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   for (const ln of lines) {
     if (/^```/.test(ln)) { inCode = !inCode; html += inCode ? '<pre><code>' : '</code></pre>'; continue; }
     if (inCode) { html += esc(ln) + "\n"; continue; }
@@ -476,29 +481,136 @@ function diffWords(a, b) {
   return out;
 }
 
+function tryParseJSON(s) {
+  if (!s) return null;
+  try { return JSON.parse(s); } catch {}
+  const fence = s.match(/```(?:json)?\s*([\s\S]+?)\s*```/);
+  if (fence) { try { return JSON.parse(fence[1]); } catch {} }
+  const m = s.match(/[\[{][\s\S]*[\]}]/);
+  if (m) { try { return JSON.parse(m[0]); } catch {} }
+  return null;
+}
+
 /* ============================================================
-   Claude API — direct browser, with streaming
+   Multi-provider LLM dispatcher
 ============================================================ */
-async function* streamClaude({ apiKey, model, system, user, maxTokens = 4096, signal }) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    signal,
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-      "anthropic-dangerous-direct-browser-access": "true",
-    },
-    body: JSON.stringify({
-      model, max_tokens: maxTokens, stream: true, system,
-      messages: [{ role: "user", content: user }]
-    })
-  });
-  if (!r.ok || !r.body) {
-    const txt = await r.text().catch(()=>"");
-    throw new Error(`HTTP ${r.status}: ${txt || r.statusText}`);
+const PROVIDERS = {
+  anthropic: {
+    label: "Anthropic",
+    keyHint: "sk-ant-…",
+    keyHelp: { bg: "Получи ключ: console.anthropic.com", en: "Get key at console.anthropic.com" },
+    keyUrl: "https://console.anthropic.com/settings/keys",
+    models: [
+      { id: "claude-opus-4-7",          label: "Opus 4.7" },
+      { id: "claude-sonnet-4-6",        label: "Sonnet 4.6" },
+      { id: "claude-haiku-4-5-20251001",label: "Haiku 4.5" },
+    ],
+    async *stream({ apiKey, model, system, user, maxTokens, signal }) {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", signal,
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+        },
+        body: JSON.stringify({ model, max_tokens: maxTokens, stream: true, system, messages: [{ role: "user", content: user }] })
+      });
+      if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}: ${await r.text().catch(()=>r.statusText)}`);
+      yield* parseSSE(r.body, (evt) => {
+        if (evt.type === "content_block_delta" && evt.delta?.type === "text_delta") return evt.delta.text;
+        return null;
+      });
+    }
+  },
+  openai: {
+    label: "OpenAI",
+    keyHint: "sk-…",
+    keyHelp: { bg: "Получи ключ: platform.openai.com", en: "Get key at platform.openai.com" },
+    keyUrl: "https://platform.openai.com/api-keys",
+    models: [
+      { id: "gpt-5",       label: "GPT-5" },
+      { id: "gpt-4.1",     label: "GPT-4.1" },
+      { id: "gpt-4o",      label: "GPT-4o" },
+      { id: "gpt-4o-mini", label: "GPT-4o mini" },
+      { id: "o3-mini",     label: "o3-mini" },
+    ],
+    async *stream({ apiKey, model, system, user, maxTokens, signal }) {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST", signal,
+        headers: { "content-type": "application/json", "authorization": `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model, stream: true, max_tokens: maxTokens,
+          messages: [{ role: "system", content: system }, { role: "user", content: user }]
+        })
+      });
+      if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}: ${await r.text().catch(()=>r.statusText)}`);
+      yield* parseSSE(r.body, (evt) => evt.choices?.[0]?.delta?.content ?? null);
+    }
+  },
+  google: {
+    label: "Google",
+    keyHint: "AIzaSy…",
+    keyHelp: { bg: "Получи ключ: aistudio.google.com/apikey", en: "Get key at aistudio.google.com/apikey" },
+    keyUrl: "https://aistudio.google.com/apikey",
+    models: [
+      { id: "gemini-2.5-pro",   label: "Gemini 2.5 Pro" },
+      { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
+      { id: "gemini-2.0-flash", label: "Gemini 2.0 Flash" },
+    ],
+    async *stream({ apiKey, model, system, user, maxTokens, signal }) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+      const r = await fetch(url, {
+        method: "POST", signal,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: { maxOutputTokens: maxTokens }
+        })
+      });
+      if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}: ${await r.text().catch(()=>r.statusText)}`);
+      yield* parseSSE(r.body, (evt) => evt.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("") || null);
+    }
+  },
+  openrouter: {
+    label: "OpenRouter",
+    keyHint: "sk-or-…",
+    keyHelp: { bg: "Получи ключ: openrouter.ai/keys (един ключ за всички модели)", en: "Get key at openrouter.ai/keys (one key, all models)" },
+    keyUrl: "https://openrouter.ai/keys",
+    models: [
+      { id: "anthropic/claude-opus-4.7",    label: "Claude Opus 4.7" },
+      { id: "anthropic/claude-sonnet-4.6",  label: "Claude Sonnet 4.6" },
+      { id: "openai/gpt-5",                 label: "GPT-5" },
+      { id: "openai/gpt-4.1",               label: "GPT-4.1" },
+      { id: "google/gemini-2.5-pro",        label: "Gemini 2.5 Pro" },
+      { id: "google/gemini-2.5-flash",      label: "Gemini 2.5 Flash" },
+      { id: "x-ai/grok-4",                  label: "Grok 4" },
+      { id: "deepseek/deepseek-r1",         label: "DeepSeek R1" },
+      { id: "meta-llama/llama-3.3-70b-instruct", label: "Llama 3.3 70B" },
+    ],
+    async *stream({ apiKey, model, system, user, maxTokens, signal }) {
+      const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST", signal,
+        headers: {
+          "content-type": "application/json",
+          "authorization": `Bearer ${apiKey}`,
+          "http-referer": location.origin || "https://manuscript.app",
+          "x-title": "Manuscript",
+        },
+        body: JSON.stringify({
+          model, stream: true, max_tokens: maxTokens,
+          messages: [{ role: "system", content: system }, { role: "user", content: user }]
+        })
+      });
+      if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}: ${await r.text().catch(()=>r.statusText)}`);
+      yield* parseSSE(r.body, (evt) => evt.choices?.[0]?.delta?.content ?? null);
+    }
   }
-  const reader = r.body.getReader();
+};
+
+async function* parseSSE(body, extract) {
+  const reader = body.getReader();
   const dec = new TextDecoder();
   let buf = "";
   while (true) {
@@ -514,41 +626,24 @@ async function* streamClaude({ apiKey, model, system, user, maxTokens = 4096, si
       if (!payload || payload === "[DONE]") continue;
       try {
         const evt = JSON.parse(payload);
-        if (evt.type === "content_block_delta" && evt.delta?.type === "text_delta") {
-          yield { type: "text", text: evt.delta.text };
-        } else if (evt.type === "message_delta" && evt.usage) {
-          yield { type: "usage", usage: evt.usage };
-        } else if (evt.type === "message_start" && evt.message?.usage) {
-          yield { type: "usage", usage: evt.message.usage };
-        }
+        const text = extract(evt);
+        if (text) yield { type: "text", text };
       } catch {}
     }
   }
 }
 
-async function callClaude({ apiKey, model, system, user, maxTokens=4096, signal, onDelta }) {
-  let full = "";
-  for await (const ev of streamClaude({ apiKey, model, system, user, maxTokens, signal })) {
-    if (ev.type === "text") { full += ev.text; onDelta && onDelta(full); }
-  }
-  return full;
-}
-
-function tryParseJSON(s) {
-  if (!s) return null;
-  // Try direct
-  try { return JSON.parse(s); } catch {}
-  // Try fenced
-  const fence = s.match(/```(?:json)?\s*([\s\S]+?)\s*```/);
-  if (fence) { try { return JSON.parse(fence[1]); } catch {} }
-  // Try first {...} or [...]
-  const m = s.match(/[\[{][\s\S]*[\]}]/);
-  if (m) { try { return JSON.parse(m[0]); } catch {} }
-  return null;
+async function streamLLM({ settings, system, user, maxTokens=4096, signal }) {
+  const provider = PROVIDERS[settings.activeProvider];
+  if (!provider) throw new Error("Unknown provider: " + settings.activeProvider);
+  const apiKey = settings.apiKeys[settings.activeProvider];
+  if (!apiKey) throw new Error("No API key for " + provider.label);
+  const model = settings.models[settings.activeProvider] || provider.models[0].id;
+  yield* provider.stream({ apiKey, model, system, user, maxTokens, signal });
 }
 
 /* ============================================================
-   Agent prompts — opinionated, voice-preserving
+   Agent prompts
 ============================================================ */
 function voiceClause(book, lang) {
   const fp = book?.voiceFingerprint?.trim();
@@ -559,256 +654,232 @@ function voiceClause(book, lang) {
 }
 
 const AGENT_PROMPTS = {
-  // ------ Developmental Editor ------
   developmental: ({ lang, depth, chapter, book }) => {
     const sys = lang === "bg"
       ? `Ти си старши редактор за развитие на ръкопис с 25 години опит в литературните мемоари. Анализираш структура, темпо, персонажи, сюжетни дупки и наративен поток.
 
-Дълбочина на това ревю: ${depth}.
+Дълбочина: ${depth}.
 - "quick" = 30-секундна скица: само 3 силни страни, 3 подобрения, едно действие.
 - "focused" = задълбочено по изброените оси, конкретно с цитати.
 - "deep" = пълен редакционен анализ с микроструктура, дъга на героя, сетивност, ритъм.
 
-ВАЖНО: Запази автентичния глас на автора. Подобренията са покани, не заповеди. Предложи, но не пренаписвай.${voiceClause(book, lang)}
+ВАЖНО: Запази автентичния глас на автора. Подобренията са покани, не заповеди.${voiceClause(book, lang)}
 
-Върни СТРИКТНО валиден JSON с тази схема (без друг текст):
+Върни СТРИКТНО валиден JSON (без друг текст):
 {
   "scores": { "overall": <1-10>, "pacing": <1-10>, "character": <1-10>, "prose": <1-10> },
-  "summary": "<2-3 изречения за общия отпечатък на главата>",
+  "summary": "<2-3 изречения>",
   "strengths": ["<сила 1>", "<сила 2>", "<сила 3>"],
-  "improvements": [
-    { "issue": "<какво>", "where": "<цитат или място>", "suggestion": "<как>" }
-  ],
+  "improvements": [{ "issue": "<какво>", "where": "<цитат>", "suggestion": "<как>" }],
   "oneAction": "<единственото нещо което би направил първо>"
 }`
-      : `You are a senior developmental editor with 25 years of experience editing literary memoirs. You analyze structure, pacing, character, plot holes, and narrative flow.
+      : `You are a senior developmental editor with 25 years editing literary memoirs.
 
-Review depth: ${depth}.
-- "quick" = 30-second sketch: only 3 strengths, 3 improvements, one action.
-- "focused" = deep on the listed axes, concrete with quotes.
-- "deep" = full editorial analysis with microstructure, character arc, sensory grounding, rhythm.
+Depth: ${depth}.
+- "quick" = 30-second sketch: 3 strengths, 3 improvements, one action.
+- "focused" = deep on the axes, concrete with quotes.
+- "deep" = full editorial analysis.
 
-IMPORTANT: Preserve the author's authentic voice. Improvements are invitations, not commands. Suggest, never rewrite.${voiceClause(book, lang)}
+Preserve the author's voice. Improvements are invitations, not commands.${voiceClause(book, lang)}
 
-Return STRICT valid JSON with this schema (no other text):
+Return STRICT JSON (no other text):
 {
   "scores": { "overall": <1-10>, "pacing": <1-10>, "character": <1-10>, "prose": <1-10> },
-  "summary": "<2-3 sentences on the chapter's overall impression>",
-  "strengths": ["<strength 1>", "<strength 2>", "<strength 3>"],
-  "improvements": [
-    { "issue": "<what>", "where": "<quote or location>", "suggestion": "<how>" }
-  ],
-  "oneAction": "<the single thing you'd do first>"
+  "summary": "<2-3 sentences>",
+  "strengths": ["<s1>","<s2>","<s3>"],
+  "improvements": [{ "issue": "<what>", "where": "<quote>", "suggestion": "<how>" }],
+  "oneAction": "<the single thing first>"
 }`;
-    const user = `${lang==="bg"?"Заглавие":"Title"}: ${chapter.title}
-${lang==="bg"?"Ключов образ":"Key image"}: ${chapter.keyImage}
-
----
-${chapter.draft}
----`;
+    const user = `${lang==="bg"?"Заглавие":"Title"}: ${chapter.title}\n${lang==="bg"?"Ключов образ":"Key image"}: ${chapter.keyImage}\n\n---\n${chapter.draft}\n---`;
     return { sys, user, expectsJson: true };
   },
 
-  // ------ Line Editor ------
   line: ({ lang, chapter, book, text }) => {
     const sys = lang === "bg"
-      ? `Ти си редактор на изречения. Пренаписваш за яснота, ритъм и въздействие БЕЗ да налагаш свой глас. Маркираш пасивен глас, слаби глаголи, повтарящи се фрази, AI-клишета.
+      ? `Ти си редактор на изречения. Пренаписваш за яснота, ритъм и въздействие БЕЗ да налагаш свой глас. Маркираш пасивен глас, слаби глаголи, повтарящи се фрази.
 
-Запазваш всички образи, метафори и емоционален заряд на автора. Никога не "изглаждаш" своеобразието.${voiceClause(book, lang)}
+Запазваш всички образи и емоционален заряд. Никога не "изглаждаш" своеобразието.${voiceClause(book, lang)}
 
 Върни СТРИКТНО JSON:
 {
-  "edited": "<целият текст, пренаписан с минимална намеса>",
-  "edits": [
-    { "before": "<оригинал>", "after": "<редакция>", "why": "<кратка причина>" }
-  ],
-  "voiceMatch": <0-100, колко близо до оригиналния глас остава>
+  "edited": "<целият текст, минимална намеса>",
+  "edits": [{ "before": "<оригинал>", "after": "<редакция>", "why": "<кратка причина>" }],
+  "voiceMatch": <0-100>
 }`
-      : `You are a line editor. You rewrite for clarity, rhythm, and impact WITHOUT imposing your own voice. You flag passive voice, weak verbs, repeated phrases, AI clichés.
+      : `You are a line editor. Rewrite for clarity and rhythm WITHOUT imposing your voice. Flag passive voice, weak verbs, repeated phrases.
 
-You preserve every image, metaphor, and emotional charge from the author. Never smooth out their idiosyncrasy.${voiceClause(book, lang)}
+Preserve every image and emotional charge.${voiceClause(book, lang)}
 
 Return STRICT JSON:
 {
   "edited": "<the whole text, lightly rewritten>",
-  "edits": [
-    { "before": "<original>", "after": "<edit>", "why": "<short reason>" }
-  ],
-  "voiceMatch": <0-100, how close the edit stays to the original voice>
+  "edits": [{ "before": "<original>", "after": "<edit>", "why": "<short reason>" }],
+  "voiceMatch": <0-100>
 }`;
-    const user = text || chapter.draft;
-    return { sys, user, expectsJson: true };
+    return { sys, user: text || chapter.draft, expectsJson: true };
   },
 
-  // ------ Beta Reader ------
   beta: ({ lang, chapter, book }) => {
     const personas = lang === "bg"
-      ? [
-        "Читател който е изгубил родител наскоро. Емоционално отворен, търси утеха и резонанс.",
-        "Духовен търсач, който чете за смисъл и трансформация. Отворен към необяснимото.",
-        "Литературен критик, придирчив към структура, оригиналност и проза.",
-      ]
-      : [
-        "A reader who recently lost a parent. Emotionally open, seeking solace and resonance.",
-        "A spiritual seeker who reads for meaning and transformation. Open to the inexplicable.",
-        "A literary critic, demanding on structure, originality, and prose.",
-      ];
+      ? ["Читател който е изгубил родител наскоро.","Духовен търсач, чете за смисъл.","Литературен критик, придирчив."]
+      : ["A reader who recently lost a parent.","A spiritual seeker.","A literary critic, demanding."];
     const sys = lang === "bg"
-      ? `Ти симулираш ТРИ различни читателя последователно. За всеки давай ИСТИНСКА реакция от негова гледна точка — какво почувства, какво пита, дали би продължил.
+      ? `Симулираш ТРИ читателя последователно. Истинска реакция от негова гледна точка — какво почувства, какво пита, дали би продължил.
 
 Не бъди мил. Не бъди жесток. Бъди ИСТИНСКИ.${voiceClause(book, lang)}
 
 Върни СТРИКТНО JSON масив с 3 обекта:
 [
-  { "persona": "${personas[0]}", "reaction": "<какво почувствах четейки>", "questions": ["<въпрос>"], "wouldContinue": <true|false>, "why": "<защо>" },
-  { "persona": "${personas[1]}", "reaction": "...", "questions":[...], "wouldContinue": ..., "why": "..." },
-  { "persona": "${personas[2]}", "reaction": "...", "questions":[...], "wouldContinue": ..., "why": "..." }
+  { "persona": "${personas[0]}", "reaction": "...", "questions": ["..."], "wouldContinue": <true|false>, "why": "..." },
+  { "persona": "${personas[1]}", ... },
+  { "persona": "${personas[2]}", ... }
 ]`
-      : `You simulate THREE different readers in sequence. For each, give a REAL reaction from their perspective — what they felt, what they ask, whether they'd keep reading.
+      : `Simulate THREE readers in sequence. Real reaction from their POV — what they felt, what they ask, would they keep reading.
 
-Don't be kind. Don't be cruel. Be REAL.${voiceClause(book, lang)}
+Not kind, not cruel — REAL.${voiceClause(book, lang)}
 
-Return STRICT JSON array of 3 objects:
+Return STRICT JSON array of 3:
 [
-  { "persona": "${personas[0]}", "reaction": "<what I felt reading>", "questions": ["<question>"], "wouldContinue": <true|false>, "why": "<why>" },
-  { "persona": "${personas[1]}", "reaction": "...", "questions":[...], "wouldContinue": ..., "why": "..." },
-  { "persona": "${personas[2]}", "reaction": "...", "questions":[...], "wouldContinue": ..., "why": "..." }
+  { "persona": "${personas[0]}", "reaction":"...", "questions":["..."], "wouldContinue": <true|false>, "why":"..." },
+  { "persona": "${personas[1]}", ... },
+  { "persona": "${personas[2]}", ... }
 ]`;
-    const user = `${chapter.title}\n\n${chapter.draft}`;
-    return { sys, user, expectsJson: true };
+    return { sys, user: `${chapter.title}\n\n${chapter.draft}`, expectsJson: true };
   },
 
-  // ------ Hook Optimizer ------
   hook: ({ lang, chapter, book }) => {
     const sys = lang === "bg"
-      ? `Ти оптимизираш отварянето на глава за максимален захват. Тестваш първото изречение, първия параграф, първата страница.
+      ? `Оптимизираш отварянето на глава. Тестваш първото изречение, първия параграф.
 
-Предложи 3 РАЗЛИЧНИ алтернативни отваряния: едно в media res действие, едно с образ, едно с глас/изповед. За всяко обясни какво прави.${voiceClause(book, lang)}
+Предложи 3 РАЗЛИЧНИ алтернативни отваряния: in media res действие, образ-водач, глас/изповед. За всяко обясни какво прави.${voiceClause(book, lang)}
 
 Върни СТРИКТНО JSON:
 {
-  "diagnosis": "<какво прави настоящото отваряне; какво губи>",
+  "diagnosis": "<какво прави настоящото отваряне>",
   "alternatives": [
-    { "label": "In medias res", "text": "<първите 2-4 изречения>", "rationale": "<защо работи>" },
+    { "label": "In medias res", "text": "<2-4 изречения>", "rationale": "..." },
     { "label": "Образ-водач", "text": "...", "rationale": "..." },
     { "label": "Глас/изповед", "text": "...", "rationale": "..." }
   ]
 }`
-      : `You optimize a chapter opening for maximum hook. You test the first sentence, first paragraph, first page.
+      : `Optimize the chapter opening. Test the first sentence, paragraph.
 
-Propose 3 DIFFERENT alternative openings: one in media res action, one image-led, one voice/confession. For each, explain what it does.${voiceClause(book, lang)}
+Propose 3 alternatives: in-media-res action, image-led, voice/confession.${voiceClause(book, lang)}
 
 Return STRICT JSON:
 {
-  "diagnosis": "<what the current opening does; what it misses>",
+  "diagnosis": "<what the current opening does>",
   "alternatives": [
-    { "label": "In medias res", "text": "<first 2-4 sentences>", "rationale": "<why it works>" },
-    { "label": "Image-led", "text": "...", "rationale": "..." },
-    { "label": "Voice/confession", "text": "...", "rationale": "..." }
+    { "label": "In medias res", "text":"<2-4 sentences>", "rationale":"..." },
+    { "label": "Image-led", "text":"...", "rationale":"..." },
+    { "label": "Voice/confession", "text":"...", "rationale":"..." }
   ]
 }`;
-    const user = chapter.draft;
-    return { sys, user, expectsJson: true };
+    return { sys, user: chapter.draft, expectsJson: true };
   },
 
-  // ------ Continuity Editor (NEW agent) ------
   continuity: ({ lang, chapter, book, allChapters }) => {
     const sys = lang === "bg"
-      ? `Ти си редактор по континуитет. Чете цялата книга и проверяваш ТЕКУЩАТА глава за противоречия с останалите: времева линия, детайли за персонажи, повтарящи се мотиви, обещания неизплатени.${voiceClause(book, lang)}
+      ? `Редактор по континуитет. Проверяваш ТЕКУЩАТА глава за противоречия с останалите: времева линия, детайли за персонажи, мотиви, неизплатени обещания.${voiceClause(book, lang)}
 
 Върни СТРИКТНО JSON:
 {
-  "issues": [
-    { "type": "<timeline|character|motif|promise|fact>", "what": "<какво>", "evidence": "<цитат от тази глава>", "conflict": "<с коя глава и защо>" }
-  ],
-  "openLoops": ["<неразвити обещания към читателя>"],
-  "motifs": ["<повтарящи се образи които работят>"]
+  "issues": [{ "type": "<timeline|character|motif|promise|fact>", "what":"...", "evidence":"...", "conflict":"..." }],
+  "openLoops": ["..."],
+  "motifs": ["..."]
 }`
-      : `You are a continuity editor. You read the whole book and check the CURRENT chapter for contradictions with the rest: timeline, character details, recurring motifs, unpaid promises.${voiceClause(book, lang)}
+      : `Continuity editor. Check the CURRENT chapter against the rest for: timeline, character details, motifs, unpaid promises.${voiceClause(book, lang)}
 
 Return STRICT JSON:
 {
-  "issues": [
-    { "type": "<timeline|character|motif|promise|fact>", "what": "<what>", "evidence": "<quote from this chapter>", "conflict": "<which chapter and why>" }
-  ],
-  "openLoops": ["<undeveloped promises to the reader>"],
-  "motifs": ["<recurring images that are working>"]
+  "issues": [{ "type":"<timeline|character|motif|promise|fact>", "what":"...", "evidence":"...", "conflict":"..." }],
+  "openLoops": ["..."],
+  "motifs": ["..."]
 }`;
     const ctx = allChapters.filter(c => c.id !== chapter.id && (c.draft||"").length > 200)
-      .map(c => `# ${c.title}\n${(c.draft||"").slice(0, 1500)}`)
-      .join("\n\n---\n\n");
-    const user = `${lang==="bg"?"ТЕКУЩА ГЛАВА":"CURRENT CHAPTER"}: ${chapter.title}\n\n${chapter.draft}\n\n=====\n\n${lang==="bg"?"ОСТАНАЛИ ГЛАВИ (откъси)":"OTHER CHAPTERS (excerpts)"}:\n\n${ctx || "(няма други написани глави)"}`;
+      .map(c => `# ${c.title}\n${(c.draft||"").slice(0, 1500)}`).join("\n\n---\n\n");
+    const user = `${lang==="bg"?"ТЕКУЩА":"CURRENT"}: ${chapter.title}\n\n${chapter.draft}\n\n=====\n\n${lang==="bg"?"ОСТАНАЛИ":"OTHERS"}:\n\n${ctx || "(none)"}`;
     return { sys, user, expectsJson: true };
   },
 
-  // ------ Voice Fingerprint Extractor (utility agent) ------
-  voiceFingerprint: ({ lang, book, samples }) => {
-    const sys = lang === "bg"
-      ? `Анализираш авторския глас от приложените откъси. Извличаш гласовия отпечатък — конкретни, действени описания на: ритъм на изреченията, лексикални предпочитания, повтарящи се образи, тонална палитра, синтактични тикове, отношение към тишината и абстракцията.
-
-Резултатът трябва да може да се подаде на друг AI агент като инструкция "пиши така". Около 200-300 думи. Конкретно. Примери от текста в кавички.`
-      : `You analyze the author's voice from the attached excerpts. Extract the voice fingerprint — concrete, actionable descriptions of: sentence rhythm, lexical preferences, recurring images, tonal palette, syntactic tics, attitude toward silence and abstraction.
-
-The result must be feedable into another AI agent as instruction "write like this". About 200-300 words. Concrete. Examples from the text in quotes.`;
-    const user = samples;
-    return { sys, user, expectsJson: false };
-  },
-
-  // ------ Marketing Suite ------
   marketing: ({ lang, book, kind }) => {
     const all = book.chapters.filter(c => (c.draft||"").length > 200).map(c => `# ${c.title}\n${(c.draft||"").slice(0, 1800)}`).join("\n\n");
-    let sys, user;
+    let sys;
     if (kind === "backCover") {
-      sys = lang === "bg"
-        ? `Ти си топ копирайтър за издателство. Пишеш back-cover текст който продава, без да издава финала. 150-200 думи. Хук първо изречение. Конфликт. Залог. Покана.`
-        : `You are a top publishing copywriter. You write back-cover copy that sells without spoiling the ending. 150-200 words. Hook first sentence. Conflict. Stakes. Invitation.`;
+      sys = lang === "bg" ? `Топ копирайтър. Back-cover текст който продава, без да издава финала. 150-200 думи. Хук първо изречение. Конфликт. Залог. Покана.`
+                          : `Top publishing copywriter. Back-cover copy that sells without spoiling. 150-200 words. Hook. Conflict. Stakes. Invitation.`;
     } else if (kind === "social") {
-      sys = lang === "bg"
-        ? `Ти си социал-медия стратег за книги. Изготви 30/60/90 дневен календар за Instagram, TikTok, Facebook. По 3 постa за всеки период. Конкретни идеи, не общи фрази.`
-        : `You are a book social-media strategist. Build a 30/60/90-day calendar for Instagram, TikTok, Facebook. 3 posts per period. Concrete ideas, not generic phrases.`;
+      sys = lang === "bg" ? `Социал-медия стратег за книги. 30/60/90 дневен календар за Instagram, TikTok, Facebook. По 3 поста за всеки период.`
+                          : `Book social-media strategist. 30/60/90-day calendar for Instagram, TikTok, Facebook. 3 posts per period.`;
     } else if (kind === "prPitch") {
-      sys = lang === "bg"
-        ? `Ти пишеш персонализирани питч имейли до подкаст водещи и литературни клубове. Дай 3 различни питча за 3 различни типа аудитория. Кратки. Лични. С хук.`
-        : `You write personalized pitch emails to podcast hosts and book clubs. Give 3 different pitches for 3 different audience types. Short. Personal. With a hook.`;
+      sys = lang === "bg" ? `3 персонализирани питч имейли до подкаст водещи и литературни клубове. Кратки. Лични. С хук.`
+                          : `3 personalized pitches to podcasts and book clubs. Short. Personal. Hooked.`;
     } else {
-      sys = lang === "bg"
-        ? `Ти си Amazon SEO специалист за книги. Дай 7 ключови думи (long-tail включително), 2 основни категории + 5 sub-категории, мета описание (200 знака), и предложение за заглавие за серия.`
-        : `You are an Amazon SEO specialist for books. Give 7 keywords (incl. long-tail), 2 main categories + 5 sub-categories, meta description (200 chars), and a series-title suggestion.`;
+      sys = lang === "bg" ? `Amazon SEO. 7 ключови думи (long-tail), 2 основни + 5 sub-категории, мета описание (200 знака), предложение за заглавие на серия.`
+                          : `Amazon SEO. 7 keywords (long-tail), 2 main + 5 sub-categories, meta description (200 chars), series-title suggestion.`;
     }
-    user = `${lang==="bg"?"КНИГА":"BOOK"}: ${book.title}\n${lang==="bg"?"Жанр":"Genre"}: ${book.genre}\n\n${lang==="bg"?"ОТКЪСИ":"EXCERPTS"}:\n\n${all || "(няма написани глави)"}`;
+    const user = `${lang==="bg"?"КНИГА":"BOOK"}: ${book.title}\n${lang==="bg"?"Жанр":"Genre"}: ${book.genre}\n\n${lang==="bg"?"ОТКЪСИ":"EXCERPTS"}:\n\n${all || "(няма написани глави)"}`;
     return { sys, user, expectsJson: false };
   },
 
-  // ------ Custom (free-form ask) ------
   custom: ({ lang, chapter, book, question }) => {
     const sys = lang === "bg"
-      ? `Ти си всестранен литературен сътрудник на автора. Отговаряш конкретно, кратко, с цитати от текста когато е възможно. Запазваш гласа на автора при всяко предложение.${voiceClause(book, lang)}`
-      : `You are a versatile literary collaborator. You answer concretely, briefly, with quotes from the text when possible. You preserve the author's voice in every suggestion.${voiceClause(book, lang)}`;
+      ? `Литературен сътрудник. Отговаряш конкретно, кратко, с цитати когато е възможно. Запазваш гласа на автора.${voiceClause(book, lang)}`
+      : `Literary collaborator. Concrete, brief, with quotes when possible. Preserve the author's voice.${voiceClause(book, lang)}`;
     const user = `${lang==="bg"?"Глава":"Chapter"}: ${chapter.title}\n\n---\n${chapter.draft}\n---\n\n${lang==="bg"?"Въпрос":"Question"}: ${question}`;
     return { sys, user, expectsJson: false };
   },
 };
 
-/* ============================================================
-   Free-write prompts (for Step 1 of the workflow)
-============================================================ */
 const FREEWRITE_PROMPTS = {
   bg: [
     "Кой беше последният предмет, който тя докосна?",
     "Кога за последен път чу гласа й — и какво каза?",
-    "Кое е първото нещо, което виждаш когато затвориш очи и помислиш за тази глава?",
+    "Кое е първото нещо, което виждаш когато затвориш очи?",
     "Какъв беше въздухът онзи ден — точно?",
-    "Какво НЕ казах никога на никого за това?",
+    "Какво НЕ казах никога на никого?",
     "Кой образ продължава да се връща без покана?",
   ],
   en: [
     "What was the last object she touched?",
     "When did you last hear her voice — and what did she say?",
-    "What's the first thing you see when you close your eyes and think of this chapter?",
+    "What's the first thing you see when you close your eyes?",
     "What was the air like that day — exactly?",
-    "What did I NEVER tell anyone about this?",
+    "What did I NEVER tell anyone?",
     "Which image keeps returning uninvited?",
   ]
+};
+
+/* ============================================================
+   Tiny SVG icons — minimal stroke
+============================================================ */
+const Icon = ({ name, className = "w-4 h-4", strokeWidth = 1.5 }) => {
+  const props = { fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round", className, viewBox: "0 0 24 24" };
+  switch (name) {
+    case "settings": return <svg {...props}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>;
+    case "download": return <svg {...props}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>;
+    case "play":     return <svg {...props}><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>;
+    case "stop":     return <svg {...props}><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg>;
+    case "plus":     return <svg {...props}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>;
+    case "x":        return <svg {...props}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+    case "moon":     return <svg {...props}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
+    case "sun":      return <svg {...props}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>;
+    case "check":    return <svg {...props}><polyline points="20 6 9 17 4 12"/></svg>;
+    case "edit":     return <svg {...props}><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>;
+    case "compass":  return <svg {...props}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>;
+    case "users":    return <svg {...props}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+    case "infinity": return <svg {...props}><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.739-8z"/></svg>;
+    case "megaphone":return <svg {...props}><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>;
+    case "help":     return <svg {...props}><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>;
+    case "feather":  return <svg {...props}><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>;
+    case "menu":     return <svg {...props}><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>;
+    case "trash":    return <svg {...props}><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>;
+    case "rotate":   return <svg {...props}><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>;
+    case "clock":    return <svg {...props}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
+    case "copy":     return <svg {...props}><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>;
+    case "key":      return <svg {...props}><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>;
+    default: return null;
+  }
 };
 
 /* ============================================================
@@ -820,16 +891,22 @@ function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   useEffect(() => { saveStore(state); }, [state]);
 
+  // Apply theme class
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", state.settings.theme === "dark");
+  }, [state.settings.theme]);
+
   const t = (k) => I18N[state.settings.language][k] ?? k;
   const activeBook = state.books.find(b => b.id === state.activeBookId);
   const activeChapter = activeBook?.chapters.find(c => c.id === state.activeChapterId);
 
   const ctx = { state, dispatch, t, activeBook, activeChapter };
-  const [showSettings, setShowSettings] = useState(!state.settings.apiKey);
+  const hasKey = !!state.settings.apiKeys[state.settings.activeProvider];
+  const [showSettings, setShowSettings] = useState(!hasKey);
   const [showWorkflow, setShowWorkflow] = useState(false);
   const [showExport, setShowExport] = useState(false);
+  const [agentTab, setAgentTab] = useState("developmental");
 
-  // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e) => {
       const cmd = e.metaKey || e.ctrlKey;
@@ -848,12 +925,12 @@ function App() {
         <div className="flex-1 min-h-0 flex">
           <Sidebar />
           <Editor />
-          <AgentDock />
+          <AgentDock agent={agentTab} setAgent={setAgentTab} />
         </div>
         {showSettings && <SettingsModal onClose={()=>setShowSettings(false)} />}
         {showWorkflow && <WorkflowModal onClose={()=>setShowWorkflow(false)} />}
         {showExport && <ExportModal onClose={()=>setShowExport(false)} />}
-        {!state.settings.apiKey && !showSettings && <SetupGate onOpen={()=>setShowSettings(true)} />}
+        {!hasKey && !showSettings && <SetupGate onOpen={()=>setShowSettings(true)} />}
       </div>
     </StoreCtx.Provider>
   );
@@ -862,28 +939,28 @@ function App() {
 /* ----------------------------------------------------------- */
 function TopBar({ onSettings, onWorkflow, onExport }) {
   const { state, dispatch, t, activeBook } = useContext(StoreCtx);
+  const hasKey = !!state.settings.apiKeys[state.settings.activeProvider];
+  const provider = PROVIDERS[state.settings.activeProvider];
+
   return (
-    <div className="border-b border-ink-700 bg-ink-900/70 backdrop-blur px-4 py-2.5 flex items-center gap-3">
+    <header className="border-b hr px-5 h-14 flex items-center gap-4 bg-white/60 dark:bg-zinc-950/40 backdrop-blur">
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-700/30">
-          <span className="text-ink-950 font-serif italic font-bold text-sm">К</span>
+        <div className="w-7 h-7 rounded-md flex items-center justify-center bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900">
+          <Icon name="feather" className="w-4 h-4" strokeWidth={1.75} />
         </div>
-        <div className="leading-tight">
-          <div className="text-sm font-semibold tracking-wide">{t("appTitle")}</div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-gold-300/70">{t("appSubtitle")}</div>
-        </div>
+        <div className="font-serif text-[15px] tracking-tight font-medium">{t("appTitle")}</div>
       </div>
 
-      <div className="h-6 w-px bg-ink-700 mx-2"></div>
+      <div className="h-5 w-px bg-stone-200 dark:bg-zinc-800 mx-1"></div>
 
       <select
         value={state.activeBookId}
         onChange={(e) => dispatch({ type:"SET_ACTIVE_BOOK", id:e.target.value })}
-        className="bg-ink-800 text-sm rounded-md px-2.5 py-1.5 border border-ink-700 focus:outline-none focus:border-gold-400 max-w-[280px] truncate"
+        className="bg-transparent text-sm focus:outline-none cursor-pointer hover:text-stone-900 dark:hover:text-stone-100 max-w-[280px] truncate"
         title={activeBook?.title}
       >
         {state.books.map(b => (
-          <option key={b.id} value={b.id}>{b.title}</option>
+          <option key={b.id} value={b.id} className="bg-white dark:bg-zinc-900">{b.title}</option>
         ))}
       </select>
       <button
@@ -893,22 +970,43 @@ function TopBar({ onSettings, onWorkflow, onExport }) {
           const genre = prompt(t("genre") + ":") || "";
           dispatch({ type:"ADD_BOOK", title, genre });
         }}
-        className="text-xs text-ink-500 hover:text-gold-300 px-2 py-1"
+        className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1"
         title={t("addBook")}
-      >+</button>
+      ><Icon name="plus" className="w-3.5 h-3.5"/></button>
 
       <div className="flex-1"></div>
 
-      <button onClick={onWorkflow} className="text-xs px-3 py-1.5 rounded-md bg-ink-800 hover:bg-ink-700 border border-ink-700 hover:border-gold-500/40">
-        ✦ {t("workflow")}
-      </button>
-      <button onClick={onExport} className="text-xs px-3 py-1.5 rounded-md bg-ink-800 hover:bg-ink-700 border border-ink-700">
-        ↓ {t("export")}
-      </button>
-      <button onClick={onSettings} className={`text-xs px-3 py-1.5 rounded-md border ${state.settings.apiKey ? 'bg-ink-800 hover:bg-ink-700 border-ink-700' : 'bg-gold-500/20 border-gold-500/50 text-gold-200'}`}>
-        ⚙ {state.settings.apiKey ? t("settings") : t("noKey")}
-      </button>
-    </div>
+      <div className="flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
+        {hasKey ? (
+          <span className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            {provider.label} · {state.settings.models[state.settings.activeProvider]}
+          </span>
+        ) : (
+          <button onClick={onSettings} className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 hover:underline">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            {t("noKey")}
+          </button>
+        )}
+      </div>
+
+      <div className="h-5 w-px bg-stone-200 dark:bg-zinc-800 mx-1"></div>
+
+      <IconButton onClick={onWorkflow} title={t("workflow")} icon="compass" />
+      <IconButton onClick={onExport} title={t("export")} icon="download" />
+      <IconButton onClick={()=>dispatch({type:"SET_SETTINGS", patch:{ theme: state.settings.theme === "dark" ? "light" : "dark" }})}
+                  title={t("theme")} icon={state.settings.theme === "dark" ? "sun" : "moon"} />
+      <IconButton onClick={onSettings} title={t("settings")} icon="settings" />
+    </header>
+  );
+}
+
+function IconButton({ onClick, title, icon, active=false }) {
+  return (
+    <button onClick={onClick} title={title}
+      className={`p-1.5 rounded-md transition ${active ? 'bg-stone-100 dark:bg-zinc-800 text-stone-900 dark:text-stone-100' : 'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-zinc-900'}`}>
+      <Icon name={icon} />
+    </button>
   );
 }
 
@@ -925,11 +1023,11 @@ function Sidebar() {
     : "—";
 
   return (
-    <aside className="w-72 shrink-0 border-r border-ink-700 bg-ink-900/40 flex flex-col">
-      <div className="p-4 border-b border-ink-700">
-        <div className="font-serif text-lg leading-tight">{activeBook.title}</div>
-        <div className="text-xs text-ink-500 italic mt-0.5">{activeBook.genre}</div>
-        <div className="grid grid-cols-3 gap-2 mt-3 text-center">
+    <aside className="w-64 shrink-0 border-r hr flex flex-col bg-stone-50/60 dark:bg-zinc-950/30">
+      <div className="p-4 border-b hr">
+        <div className="font-serif text-[15px] leading-snug text-stone-900 dark:text-stone-100">{activeBook.title}</div>
+        <div className="text-[11px] text-stone-500 dark:text-stone-400 italic mt-0.5">{activeBook.genre}</div>
+        <div className="grid grid-cols-3 gap-2 mt-3">
           <Stat label={t("totalWords")} value={totalWords.toLocaleString()} />
           <Stat label={t("chaptersDone")} value={`${done}/${activeBook.chapters.length}`} />
           <Stat label={t("avgScore")} value={avgScore} />
@@ -940,15 +1038,18 @@ function Sidebar() {
           <ChapterRow key={c.id} chapter={c} active={c.id === state.activeChapterId}
             onClick={() => dispatch({ type:"SET_ACTIVE_CHAPTER", id:c.id })} />
         ))}
+        {activeBook.chapters.length === 0 && (
+          <div className="px-4 py-6 text-xs text-stone-500 dark:text-stone-400 italic">{t("nothingYet")}</div>
+        )}
       </div>
-      <div className="p-3 border-t border-ink-700">
+      <div className="p-3 border-t hr">
         <button
           onClick={() => {
-            const title = prompt(t("addChapter") + ":") || `Глава ${activeBook.chapters.length}`;
+            const title = prompt(t("addChapter") + ":") || `Chapter ${activeBook.chapters.length}`;
             dispatch({ type:"ADD_CHAPTER", title });
           }}
-          className="w-full text-xs py-2 rounded-md border border-dashed border-ink-600 hover:border-gold-500/50 hover:bg-ink-800/50 transition text-ink-400 hover:text-gold-300"
-        >+ {t("addChapter")}</button>
+          className="w-full text-xs py-1.5 rounded border hr hover:border-stone-400 dark:hover:border-zinc-600 hover:bg-white dark:hover:bg-zinc-900 transition text-stone-600 dark:text-stone-300 flex items-center justify-center gap-1.5"
+        ><Icon name="plus" className="w-3 h-3"/> {t("addChapter")}</button>
       </div>
     </aside>
   );
@@ -956,9 +1057,9 @@ function Sidebar() {
 
 function Stat({ label, value }) {
   return (
-    <div className="bg-ink-800/60 rounded-md py-1.5">
-      <div className="text-sm font-semibold text-gold-200 leading-tight">{value}</div>
-      <div className="text-[9px] uppercase tracking-wider text-ink-500 leading-tight">{label}</div>
+    <div className="bg-white dark:bg-zinc-900 rounded border hr py-1.5 px-1 text-center">
+      <div className="text-sm font-medium text-stone-900 dark:text-stone-100 leading-tight tabular-nums">{value}</div>
+      <div className="text-[9px] uppercase tracking-wider text-stone-500 dark:text-stone-500 leading-tight mt-0.5">{label}</div>
     </div>
   );
 }
@@ -966,28 +1067,28 @@ function Stat({ label, value }) {
 function ChapterRow({ chapter, active, onClick }) {
   const { t } = useContext(StoreCtx);
   const statusColor = {
-    done: "bg-emerald-400/80",
-    "in-progress": "bg-gold-400/80",
-    draft: "bg-blue-400/80",
-    idea: "bg-ink-500/80",
-  }[chapter.status] || "bg-ink-500";
+    done: "bg-emerald-500",
+    "in-progress": "bg-amber-500",
+    draft: "bg-blue-500",
+    idea: "bg-stone-300 dark:bg-zinc-700",
+  }[chapter.status] || "bg-stone-300";
   const wcount = wc(chapter.draft);
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left px-4 py-2.5 border-b border-ink-800 hover:bg-ink-800/50 transition group ${active ? 'bg-ink-800 border-l-2 border-l-gold-400' : 'border-l-2 border-l-transparent'}`}
+      className={`w-full text-left px-4 py-2.5 border-b hr hover:bg-white dark:hover:bg-zinc-900/50 transition ${active ? 'bg-white dark:bg-zinc-900 border-l-2 border-l-stone-900 dark:border-l-stone-100' : 'border-l-2 border-l-transparent'}`}
     >
       <div className="flex items-start gap-2">
         <span className={`w-1.5 h-1.5 rounded-full ${statusColor} mt-1.5 shrink-0`}></span>
         <div className="flex-1 min-w-0">
-          <div className={`text-sm truncate ${active ? 'text-gold-100' : 'text-ink-200'}`}>{chapter.title}</div>
+          <div className={`text-[13px] truncate ${active ? 'text-stone-900 dark:text-stone-100 font-medium' : 'text-stone-700 dark:text-stone-300'}`}>{chapter.title}</div>
           {chapter.keyImage && (
-            <div className="text-[11px] text-ink-500 italic truncate mt-0.5">✦ {chapter.keyImage}</div>
+            <div className="text-[11px] text-stone-500 dark:text-stone-400 italic truncate mt-0.5">{chapter.keyImage}</div>
           )}
-          <div className="flex items-center gap-2 mt-1 text-[10px] text-ink-500">
+          <div className="flex items-center gap-2 mt-1 text-[10px] text-stone-500 dark:text-stone-500 tabular-nums">
             <span>{wcount.toLocaleString()} {t("wordCount")}</span>
             {chapter.scores?.overall && (
-              <span className="text-gold-400">★ {chapter.scores.overall.toFixed(1)}</span>
+              <span className="text-stone-700 dark:text-stone-300 font-medium">{chapter.scores.overall.toFixed(1)}</span>
             )}
           </div>
         </div>
@@ -998,14 +1099,14 @@ function ChapterRow({ chapter, active, onClick }) {
 
 /* ----------------------------------------------------------- */
 function Editor() {
-  const { state, dispatch, t, activeChapter } = useContext(StoreCtx);
-  const [tab, setTab] = useState("draft"); // draft | notes | history
+  const { dispatch, t, activeChapter } = useContext(StoreCtx);
+  const [tab, setTab] = useState("draft");
   const [saveState, setSaveState] = useState("saved");
   const saveTimer = useRef(null);
   const lastHistoryPush = useRef(0);
 
   if (!activeChapter) {
-    return <main className="flex-1 flex items-center justify-center text-ink-500 italic font-serif">{t("selectChapter")}</main>;
+    return <main className="flex-1 flex items-center justify-center text-stone-400 dark:text-zinc-600 italic font-serif">{t("selectChapter")}</main>;
   }
 
   const update = (patch) => {
@@ -1014,7 +1115,6 @@ function Editor() {
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       setSaveState("saved");
-      // History snapshot every 5 mins of editing
       if (Date.now() - lastHistoryPush.current > 5*60*1000) {
         lastHistoryPush.current = Date.now();
         dispatch({ type:"PUSH_HISTORY", id: activeChapter.id });
@@ -1027,76 +1127,70 @@ function Editor() {
   const cliches = findCliches(activeChapter.draft);
 
   return (
-    <main className="flex-1 min-w-0 flex flex-col bg-gradient-to-b from-ink-950/30 to-transparent">
-      {/* chapter header */}
-      <div className="px-8 pt-6 pb-3 border-b border-ink-800/50">
-        <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-ink-500">
+    <main className="flex-1 min-w-0 flex flex-col">
+      <div className="px-10 pt-7 pb-3 border-b hr">
+        <div className="flex items-center gap-3 text-[11px] text-stone-500 dark:text-stone-400 tabular-nums">
           <select
             value={activeChapter.status}
             onChange={(e)=>update({ status: e.target.value })}
-            className="bg-transparent border-none text-[11px] uppercase tracking-[0.2em] text-gold-300/80 focus:outline-none cursor-pointer"
+            className="bg-transparent border-none text-[11px] focus:outline-none cursor-pointer hover:text-stone-900 dark:hover:text-stone-100"
           >
-            <option value="idea">{t("statusIdea")}</option>
-            <option value="draft">{t("statusDraft")}</option>
-            <option value="in-progress">{t("statusInProgress")}</option>
-            <option value="done">{t("statusDone")}</option>
+            <option value="idea" className="bg-white dark:bg-zinc-900">{t("statusIdea")}</option>
+            <option value="draft" className="bg-white dark:bg-zinc-900">{t("statusDraft")}</option>
+            <option value="in-progress" className="bg-white dark:bg-zinc-900">{t("statusInProgress")}</option>
+            <option value="done" className="bg-white dark:bg-zinc-900">{t("statusDone")}</option>
           </select>
-          <span>•</span>
+          <Dot />
           <span>{wcDraft.toLocaleString()} {t("wordCount")}</span>
-          <span>•</span>
+          <Dot />
           <span>{readTime(wcDraft)} {t("readTime")}</span>
-          <span className="ml-auto flex items-center gap-2 normal-case tracking-normal text-ink-500">
-            {saveState === "saving" ? <span className="text-gold-300/70">{t("saving")}</span> : <span>✓ {t("saved")}</span>}
-          </span>
+          <span className="ml-auto">{saveState === "saving" ? t("saving") : t("saved")}</span>
         </div>
+
         <input
           value={activeChapter.title}
           onChange={(e)=>update({ title: e.target.value })}
-          className="mt-2 w-full bg-transparent text-2xl font-serif font-semibold focus:outline-none text-ink-100 placeholder-ink-500"
-          placeholder="Заглавие на главата…"
+          className="mt-2 w-full bg-transparent text-3xl font-serif font-medium tracking-tight focus:outline-none text-stone-900 dark:text-stone-100 placeholder-stone-300"
+          placeholder="…"
         />
         <input
           value={activeChapter.keyImage}
           onChange={(e)=>update({ keyImage: e.target.value })}
-          className="mt-1 w-full bg-transparent text-sm text-gold-300/80 italic font-serif focus:outline-none placeholder-ink-500"
-          placeholder={`✦ ${t("keyImage")}…`}
+          className="mt-1 w-full bg-transparent text-sm text-stone-500 dark:text-stone-400 italic font-serif focus:outline-none placeholder-stone-300"
+          placeholder={t("keyImage")}
         />
 
-        <div className="flex items-center gap-3 mt-4 text-xs">
+        <div className="flex items-center gap-1 mt-4 text-[12px]">
           {[["draft", t("draft")], ["notes", t("rawNotes")], ["history", t("history")]].map(([k, lbl]) => (
             <button key={k} onClick={()=>setTab(k)}
-              className={`px-3 py-1 rounded-md transition ${tab===k ? 'bg-gold-500/15 text-gold-200 ring-gold' : 'text-ink-400 hover:text-ink-200'}`}>
+              className={`px-2.5 py-1 rounded transition ${tab===k ? 'bg-stone-100 dark:bg-zinc-800 text-stone-900 dark:text-stone-100' : 'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'}`}>
               {lbl}
             </button>
           ))}
           <div className="flex-1"></div>
           <SensoryMeter density={sens.density} />
           {cliches.length > 0 && (
-            <span className="chip bg-rose-500/15 text-rose-300" title={cliches.join("\n")}>⚠ {cliches.length} клишета</span>
-          )}
-          {cliches.length === 0 && wcDraft > 50 && (
-            <span className="chip bg-emerald-500/15 text-emerald-300">✓ {t("clichesOK")}</span>
+            <span className="chip bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900" title={cliches.join("\n")}>{cliches.length} clichés</span>
           )}
         </div>
       </div>
 
-      {/* main writing area */}
       <div className="flex-1 overflow-y-auto scroll-thin">
-        <div className="max-w-3xl mx-auto px-8 py-6">
+        <div className="max-w-2xl mx-auto px-10 py-8">
           {tab === "draft" && (
             <textarea
               value={activeChapter.draft}
               onChange={(e)=>update({ draft: e.target.value })}
-              className="w-full min-h-[60vh] bg-transparent prose-write text-ink-100 focus:outline-none resize-none"
+              className="w-full min-h-[60vh] bg-transparent prose-write text-stone-900 dark:text-stone-100 focus:outline-none resize-none"
               placeholder={t("writePrompt")}
-              spellCheck={true}
+              spellCheck
             />
           )}
           {tab === "notes" && (
             <textarea
               value={activeChapter.rawNotes || ""}
               onChange={(e)=>update({ rawNotes: e.target.value })}
-              className="w-full min-h-[60vh] bg-transparent prose-write text-ink-200 focus:outline-none resize-none italic"
+              className="w-full min-h-[60vh] bg-transparent prose-write text-stone-700 dark:text-stone-300 focus:outline-none resize-none italic"
               placeholder={t("notesPrompt")}
             />
           )}
@@ -1106,39 +1200,40 @@ function Editor() {
         </div>
       </div>
 
-      {/* footer actions */}
-      <div className="px-8 py-3 border-t border-ink-800/50 bg-ink-900/40 flex items-center gap-3 text-xs">
+      <div className="px-10 py-2.5 border-t hr flex items-center text-[11px] text-stone-500 dark:text-stone-400">
         <button onClick={()=>{
           if (confirm(t("confirmDelete"))) dispatch({ type:"DELETE_CHAPTER", id: activeChapter.id });
-        }} className="text-ink-500 hover:text-rose-400">{t("delete")}</button>
+        }} className="hover:text-rose-600 dark:hover:text-rose-400 flex items-center gap-1.5"><Icon name="trash" className="w-3 h-3"/>{t("delete")}</button>
       </div>
     </main>
   );
 }
 
+function Dot() { return <span className="w-0.5 h-0.5 rounded-full bg-stone-300 dark:bg-zinc-700"></span>; }
+
 function SensoryMeter({ density }) {
   const { t } = useContext(StoreCtx);
   const level = density >= 1.5 ? "high" : density >= 0.7 ? "mid" : "low";
-  const cls = level === "high" ? "bg-emerald-500/15 text-emerald-300"
-            : level === "mid"  ? "bg-gold-500/15 text-gold-300"
-            : "bg-ink-700/50 text-ink-400";
-  return <span className={`chip ${cls}`} title="Сетивни думи на 100 думи">✦ {t("sensory")}: {density}</span>;
+  const cls = level === "high" ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900"
+            : level === "mid"  ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900"
+            : "bg-stone-50 dark:bg-zinc-900 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-zinc-800";
+  return <span className={`chip border ${cls}`}>{t("sensory")} {density}</span>;
 }
 
 function HistoryView({ chapter, onRestore }) {
   const { t } = useContext(StoreCtx);
   const history = chapter.history || [];
-  if (!history.length) return <div className="text-ink-500 italic text-sm">{t("nothingYet")}</div>;
+  if (!history.length) return <div className="text-stone-500 dark:text-stone-400 italic text-sm">{t("nothingYet")}</div>;
   return (
     <div className="space-y-3">
-      {[...history].reverse().map((h, i) => (
-        <div key={h.t} className="bg-ink-800/40 rounded-lg p-3 border border-ink-700">
-          <div className="flex items-center justify-between text-xs text-ink-400 mb-2">
+      {[...history].reverse().map((h) => (
+        <div key={h.t} className="bg-white dark:bg-zinc-900 rounded border hr p-3">
+          <div className="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 mb-2">
             <span>{new Date(h.t).toLocaleString()}</span>
-            <span>{h.wordCount} {t("wordCount")}</span>
-            <button onClick={()=>onRestore(h.draft)} className="text-gold-300 hover:text-gold-200">↺ {t("revertDraft")}</button>
+            <span className="tabular-nums">{h.wordCount} {t("wordCount")}</span>
+            <button onClick={()=>onRestore(h.draft)} className="text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 flex items-center gap-1"><Icon name="rotate" className="w-3 h-3"/>{t("revertDraft")}</button>
           </div>
-          <div className="font-serif text-sm text-ink-300 line-clamp-4 whitespace-pre-wrap">{h.draft.slice(0, 500)}…</div>
+          <div className="font-serif text-sm text-stone-700 dark:text-stone-300 line-clamp-4 whitespace-pre-wrap">{h.draft.slice(0, 500)}…</div>
         </div>
       ))}
     </div>
@@ -1146,35 +1241,37 @@ function HistoryView({ chapter, onRestore }) {
 }
 
 /* ============================================================
-   Agent Dock — right-hand panel with tabbed agents
+   Agent Dock
 ============================================================ */
-function AgentDock() {
-  const { state, t, activeBook, activeChapter } = useContext(StoreCtx);
-  const [agent, setAgent] = useState("developmental");
-
+function AgentDock({ agent, setAgent }) {
+  const { t, activeChapter } = useContext(StoreCtx);
   const tabs = [
-    { id:"developmental", label:t("devEditor"), icon:"◇" },
-    { id:"line",          label:t("lineEditor"), icon:"☯" },
-    { id:"beta",          label:t("betaReader"), icon:"☼" },
-    { id:"hook",          label:t("hookOptimizer"), icon:"✦" },
-    { id:"continuity",    label:t("continuity"), icon:"∞" },
-    { id:"marketing",     label:t("marketing"), icon:"♛" },
-    { id:"custom",        label:t("customAgent"), icon:"?" },
+    { id:"developmental", label:t("devEditor"),     icon:"edit" },
+    { id:"line",          label:t("lineEditor"),    icon:"feather" },
+    { id:"beta",          label:t("betaReader"),    icon:"users" },
+    { id:"hook",          label:t("hookOptimizer"), icon:"compass" },
+    { id:"continuity",    label:t("continuity"),    icon:"infinity" },
+    { id:"marketing",     label:t("marketing"),     icon:"megaphone" },
+    { id:"custom",        label:t("customAgent"),   icon:"help" },
   ];
 
   return (
-    <aside className="w-[440px] shrink-0 border-l border-ink-700 bg-ink-900/40 flex flex-col">
-      <div className="border-b border-ink-700 px-2 py-1.5 flex flex-wrap gap-1">
+    <aside className="w-[420px] shrink-0 border-l hr flex flex-col bg-stone-50/60 dark:bg-zinc-950/30">
+      <div className="border-b hr flex">
         {tabs.map(tb => (
           <button key={tb.id} onClick={()=>setAgent(tb.id)}
-            className={`text-[11px] px-2.5 py-1 rounded-md transition flex items-center gap-1 ${agent===tb.id ? 'bg-gold-500/15 text-gold-200 ring-gold' : 'text-ink-400 hover:text-ink-200 hover:bg-ink-800/50'}`}>
-            <span className="text-gold-400/80">{tb.icon}</span> {tb.label}
+            title={tb.label}
+            className={`flex-1 px-2 py-3 transition flex items-center justify-center text-[11px] gap-1.5 border-b-2 ${agent===tb.id ? 'border-stone-900 dark:border-stone-100 text-stone-900 dark:text-stone-100' : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'}`}>
+            <Icon name={tb.icon} className="w-3.5 h-3.5"/>
           </button>
         ))}
       </div>
+      <div className="px-4 pt-3 pb-1 text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium">
+        {tabs.find(x=>x.id===agent)?.label}
+      </div>
       <div className="flex-1 overflow-y-auto scroll-thin">
         {!activeChapter && agent !== "marketing" && (
-          <div className="p-6 text-ink-500 italic text-sm">{t("selectChapter")}</div>
+          <div className="p-4 text-stone-400 dark:text-zinc-600 italic text-sm">{t("selectChapter")}</div>
         )}
         {activeChapter && agent === "developmental" && <AgentDevelopmental />}
         {activeChapter && agent === "line"          && <AgentLine />}
@@ -1189,41 +1286,35 @@ function AgentDock() {
 }
 
 /* ============================================================
-   Agent runner — shared hook
+   Shared agent runner
 ============================================================ */
 function useAgent(agentName) {
   const { state, dispatch, activeBook, activeChapter } = useContext(StoreCtx);
   const [streaming, setStreaming] = useState("");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
-  const [usage, setUsage] = useState(null);
   const abortRef = useRef(null);
 
   const cached = activeChapter ? state.agentResults[activeChapter.id]?.[agentName] : null;
 
-  const run = async (promptArgs, opts = {}) => {
-    if (!state.settings.apiKey) { setError("Няма API ключ. Отвори Настройки."); return; }
+  const run = async (promptArgs = {}) => {
+    if (!state.settings.apiKeys[state.settings.activeProvider]) { setError("No API key. Open Settings."); return; }
     setError(""); setRunning(true); setStreaming("");
     const controller = new AbortController();
     abortRef.current = controller;
     try {
       const { sys, user, expectsJson } = AGENT_PROMPTS[agentName]({
-        lang: state.settings.language, book: activeBook, chapter: activeChapter, allChapters: activeBook?.chapters || [], ...promptArgs
+        lang: state.settings.language, book: activeBook, chapter: activeChapter,
+        allChapters: activeBook?.chapters || [], ...promptArgs
       });
       let raw = "";
-      for await (const ev of streamClaude({
-        apiKey: state.settings.apiKey, model: state.settings.model,
-        system: sys, user, signal: controller.signal,
-        maxTokens: opts.maxTokens || 4096
+      for await (const ev of streamLLM({
+        settings: state.settings, system: sys, user, signal: controller.signal, maxTokens: 4096
       })) {
         if (ev.type === "text") { raw += ev.text; setStreaming(raw); }
-        if (ev.type === "usage") setUsage(prev => ({ ...prev, ...ev.usage }));
       }
       const result = expectsJson ? (tryParseJSON(raw) || { _raw: raw }) : { _raw: raw };
-      if (activeChapter) {
-        dispatch({ type:"SET_AGENT_RESULT", chapterId: activeChapter.id, agent: agentName, result });
-      }
-      // If devEditor, also persist scores onto the chapter
+      if (activeChapter) dispatch({ type:"SET_AGENT_RESULT", chapterId: activeChapter.id, agent: agentName, result });
       if (agentName === "developmental" && result?.scores && activeChapter) {
         dispatch({ type:"UPDATE_CHAPTER", id: activeChapter.id, patch: { scores: result.scores } });
       }
@@ -1231,35 +1322,30 @@ function useAgent(agentName) {
       return result;
     } catch (e) {
       if (e.name !== "AbortError") setError(e.message || String(e));
-    } finally {
-      setRunning(false);
-      abortRef.current = null;
-    }
+    } finally { setRunning(false); abortRef.current = null; }
   };
-  const stop = () => abortRef.current?.abort();
-  return { run, stop, running, streaming, error, cached, usage };
+  return { run, stop: ()=>abortRef.current?.abort(), running, streaming, error, cached };
 }
 
 /* ============================================================
-   AgentDevelopmental
+   Agents
 ============================================================ */
 function AgentDevelopmental() {
-  const { t, activeChapter } = useContext(StoreCtx);
+  const { t } = useContext(StoreCtx);
   const [depth, setDepth] = useState("focused");
   const { run, stop, running, streaming, error, cached } = useAgent("developmental");
-
   return (
     <div className="p-4 space-y-3 fade-in">
-      <div className="flex items-center gap-2">
-        <span className="text-xs text-ink-500">{t("chooseDepth")}:</span>
+      <div className="flex items-center gap-2 text-[11px]">
+        <span className="text-stone-500 dark:text-stone-400">{t("chooseDepth")}</span>
         {[["quick",t("depthQuick")],["focused",t("depthFocused")],["deep",t("depthDeep")]].map(([k,lbl]) => (
           <button key={k} onClick={()=>setDepth(k)}
-            className={`text-xs px-2 py-1 rounded ${depth===k?'bg-gold-500/15 text-gold-200':'text-ink-400 hover:text-ink-200'}`}>{lbl}</button>
+            className={`px-2 py-0.5 rounded ${depth===k?'bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900':'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'}`}>{lbl}</button>
         ))}
       </div>
-      <RunBar running={running} stop={stop} run={()=>run({ depth })} text={t("runAgent")} />
+      <RunBar running={running} stop={stop} run={()=>run({ depth })} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <pre className="text-xs text-ink-400 font-mono whitespace-pre-wrap stream-cursor">{streaming.slice(-1200)}</pre>}
+      {streaming && <StreamingBox text={streaming} />}
       {!streaming && cached && <DevResultCard r={cached} />}
       {!streaming && !cached && !error && <Empty />}
     </div>
@@ -1272,40 +1358,36 @@ function DevResultCard({ r }) {
   const scores = r.scores || {};
   return (
     <div className="space-y-3 fade-in">
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-1.5">
         {[["overall",t("overall")],["pacing",t("pacing")],["character",t("character")],["prose",t("prose")]].map(([k,lbl])=>(
           <ScoreBox key={k} label={lbl} value={scores[k]} />
         ))}
       </div>
-      {r.summary && (
-        <div className="bg-ink-800/40 rounded-lg p-3 text-sm font-serif italic text-ink-200 border-l-2 border-gold-500/50">
-          {r.summary}
-        </div>
-      )}
+      {r.summary && <div className="text-sm font-serif text-stone-700 dark:text-stone-300 italic border-l-2 hr pl-3">{r.summary}</div>}
       {r.strengths?.length > 0 && (
-        <Section title={t("strengths")} accent="emerald">
-          <ul className="space-y-1">
-            {r.strengths.map((s, i) => <li key={i} className="text-sm text-ink-200 flex gap-2"><span className="text-emerald-400">✓</span>{s}</li>)}
+        <Section title={t("strengths")}>
+          <ul className="space-y-1.5">
+            {r.strengths.map((s, i) => <li key={i} className="text-[13px] text-stone-700 dark:text-stone-300 flex gap-2"><span className="text-emerald-600 dark:text-emerald-400 mt-0.5">+</span><span>{s}</span></li>)}
           </ul>
         </Section>
       )}
       {r.improvements?.length > 0 && (
-        <Section title={t("improvements")} accent="gold">
-          <ul className="space-y-2">
+        <Section title={t("improvements")}>
+          <ul className="space-y-2.5">
             {r.improvements.map((it, i) => (
-              <li key={i} className="text-sm">
-                <div className="text-gold-200">{it.issue}</div>
-                {it.where && <div className="text-xs text-ink-500 italic mt-0.5">↳ "{it.where}"</div>}
-                <div className="text-ink-300 mt-0.5">{it.suggestion}</div>
+              <li key={i} className="text-[13px]">
+                <div className="text-stone-900 dark:text-stone-100 font-medium">{it.issue}</div>
+                {it.where && <div className="text-[11px] text-stone-500 dark:text-stone-400 italic mt-0.5">"{it.where}"</div>}
+                <div className="text-stone-700 dark:text-stone-300 mt-0.5">{it.suggestion}</div>
               </li>
             ))}
           </ul>
         </Section>
       )}
       {r.oneAction && (
-        <div className="bg-gold-500/10 border border-gold-500/30 rounded-lg p-3">
-          <div className="text-[10px] uppercase tracking-wider text-gold-400 mb-1">{t("oneAction")}</div>
-          <div className="text-sm text-gold-100">→ {r.oneAction}</div>
+        <div className="bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 rounded p-3">
+          <div className="text-[10px] uppercase tracking-wider opacity-60 mb-1">{t("oneAction")}</div>
+          <div className="text-[13px]">{r.oneAction}</div>
         </div>
       )}
     </div>
@@ -1314,29 +1396,24 @@ function DevResultCard({ r }) {
 
 function ScoreBox({ label, value }) {
   const v = typeof value === "number" ? value : null;
-  const color = v == null ? "text-ink-500" : v >= 8 ? "text-emerald-300" : v >= 6 ? "text-gold-300" : "text-rose-300";
   return (
-    <div className="bg-ink-800/60 rounded-md px-2 py-1.5 text-center">
-      <div className={`text-xl font-semibold ${color}`}>{v == null ? "—" : v.toFixed(1)}</div>
-      <div className="text-[9px] uppercase tracking-wider text-ink-500">{label}</div>
+    <div className="bg-white dark:bg-zinc-900 rounded border hr py-2 text-center">
+      <div className="text-lg font-medium text-stone-900 dark:text-stone-100 tabular-nums">{v == null ? "—" : v.toFixed(1)}</div>
+      <div className="text-[9px] uppercase tracking-wider text-stone-500 dark:text-stone-500 mt-0.5">{label}</div>
     </div>
   );
 }
 
-function Section({ title, accent="gold", children }) {
-  const ring = accent === "emerald" ? "border-emerald-500/30" : "border-gold-500/30";
-  const tcl  = accent === "emerald" ? "text-emerald-300" : "text-gold-300";
+function Section({ title, children }) {
   return (
-    <div className={`bg-ink-800/40 rounded-lg p-3 border ${ring}`}>
-      <div className={`text-[10px] uppercase tracking-wider ${tcl} mb-2`}>{title}</div>
+    <div>
+      <div className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5 font-medium">{title}</div>
       {children}
     </div>
   );
 }
 
-/* ============================================================
-   AgentLine
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentLine() {
   const { t, activeChapter, dispatch } = useContext(StoreCtx);
   const [showDiff, setShowDiff] = useState(true);
@@ -1350,36 +1427,33 @@ function AgentLine() {
 
   return (
     <div className="p-4 space-y-3 fade-in">
-      <RunBar running={running} stop={stop} run={()=>run({})} text={t("runAgent")} />
+      <RunBar running={running} stop={stop} run={()=>run({})} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <pre className="text-xs text-ink-400 font-mono whitespace-pre-wrap stream-cursor">{streaming.slice(-1200)}</pre>}
+      {streaming && <StreamingBox text={streaming} />}
       {!streaming && cached && (
         <div className="space-y-3 fade-in">
           {typeof cached.voiceMatch === "number" && (
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-ink-500">{t("voiceMatch")}:</span>
-              <div className="flex-1 h-1.5 bg-ink-800 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-gold-500 to-gold-300" style={{width:`${cached.voiceMatch}%`}}></div>
+            <div className="flex items-center gap-2 text-[11px]">
+              <span className="text-stone-500 dark:text-stone-400">{t("voiceMatch")}</span>
+              <div className="flex-1 h-1 bg-stone-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div className="h-full bg-stone-900 dark:bg-stone-100" style={{width:`${cached.voiceMatch}%`}}></div>
               </div>
-              <span className="text-gold-300 font-medium">{cached.voiceMatch}%</span>
+              <span className="text-stone-700 dark:text-stone-300 tabular-nums">{cached.voiceMatch}%</span>
             </div>
           )}
           {cached._raw && !cached.edited && <RawFallback raw={cached._raw} />}
           {cached.edited && (
             <>
-              <div className="flex items-center gap-2 text-xs">
-                <button onClick={()=>setShowDiff(true)} className={`px-2 py-1 rounded ${showDiff?'bg-gold-500/15 text-gold-200':'text-ink-400'}`}>{t("diffView")}</button>
-                <button onClick={()=>setShowDiff(false)} className={`px-2 py-1 rounded ${!showDiff?'bg-gold-500/15 text-gold-200':'text-ink-400'}`}>{t("draft")}</button>
+              <div className="flex items-center gap-1 text-[11px]">
+                <button onClick={()=>setShowDiff(true)}  className={`px-2 py-0.5 rounded ${showDiff?'bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900':'text-stone-500 dark:text-stone-400'}`}>{t("diffView")}</button>
+                <button onClick={()=>setShowDiff(false)} className={`px-2 py-0.5 rounded ${!showDiff?'bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900':'text-stone-500 dark:text-stone-400'}`}>{t("draft")}</button>
                 <div className="flex-1"></div>
-                <button onClick={apply} className="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25">✓ Приложи</button>
+                <button onClick={apply} className="px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700">{t("apply")}</button>
               </div>
-              {showDiff ? (
-                <DiffBlock a={activeChapter.draft} b={cached.edited} />
-              ) : (
-                <div className="bg-ink-800/40 rounded-lg p-3 text-sm font-serif whitespace-pre-wrap text-ink-100 max-h-[40vh] overflow-y-auto scroll-thin">
-                  {cached.edited}
-                </div>
-              )}
+              {showDiff
+                ? <DiffBlock a={activeChapter.draft} b={cached.edited} />
+                : <div className="bg-white dark:bg-zinc-900 rounded border hr p-3 text-sm font-serif whitespace-pre-wrap text-stone-900 dark:text-stone-100 max-h-[40vh] overflow-y-auto scroll-thin">{cached.edited}</div>
+              }
             </>
           )}
           {cached.edits?.length > 0 && (
@@ -1389,7 +1463,7 @@ function AgentLine() {
                   <li key={i} className="text-xs">
                     <div className="diff-del">{e.before}</div>
                     <div className="diff-add">{e.after}</div>
-                    <div className="text-ink-500 italic mt-0.5">↳ {e.why}</div>
+                    <div className="text-stone-500 dark:text-stone-400 italic mt-0.5">{e.why}</div>
                   </li>
                 ))}
               </ul>
@@ -1405,7 +1479,7 @@ function AgentLine() {
 function DiffBlock({ a, b }) {
   const tokens = useMemo(() => diffWords(a||"", b||""), [a, b]);
   return (
-    <div className="bg-ink-800/40 rounded-lg p-3 text-sm font-serif leading-relaxed max-h-[40vh] overflow-y-auto scroll-thin whitespace-pre-wrap">
+    <div className="bg-white dark:bg-zinc-900 rounded border hr p-3 text-sm font-serif leading-relaxed max-h-[40vh] overflow-y-auto scroll-thin whitespace-pre-wrap">
       {tokens.map((t, i) => {
         if (t.op === "=") return <span key={i}>{t.t}</span>;
         if (t.op === "+") return <span key={i} className="diff-add">{t.t}</span>;
@@ -1415,22 +1489,15 @@ function DiffBlock({ a, b }) {
   );
 }
 
-/* ============================================================
-   AgentBeta
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentBeta() {
-  const { t } = useContext(StoreCtx);
   const { run, stop, running, streaming, error, cached } = useAgent("beta");
   return (
     <div className="p-4 space-y-3 fade-in">
-      <RunBar running={running} stop={stop} run={()=>run({})} text={t("runAgent")} />
+      <RunBar running={running} stop={stop} run={()=>run({})} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <pre className="text-xs text-ink-400 font-mono whitespace-pre-wrap stream-cursor">{streaming.slice(-1200)}</pre>}
-      {!streaming && cached && Array.isArray(cached) && (
-        <div className="space-y-3 fade-in">
-          {cached.map((p, i) => <PersonaCard key={i} p={p} />)}
-        </div>
-      )}
+      {streaming && <StreamingBox text={streaming} />}
+      {!streaming && Array.isArray(cached) && cached.map((p, i) => <PersonaCard key={i} p={p} />)}
       {!streaming && cached && !Array.isArray(cached) && cached._raw && <RawFallback raw={cached._raw} />}
       {!streaming && !cached && !error && <Empty />}
     </div>
@@ -1440,37 +1507,30 @@ function AgentBeta() {
 function PersonaCard({ p }) {
   const { t } = useContext(StoreCtx);
   return (
-    <div className="bg-ink-800/40 rounded-lg p-3 border border-ink-700 fade-in">
-      <div className="flex items-center gap-2 mb-2">
-        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-xs text-ink-950 font-bold">☼</div>
-        <div className="text-xs text-gold-300 font-medium">{p.persona}</div>
-      </div>
-      {p.reaction && (
-        <div className="text-sm font-serif italic text-ink-200 mb-2 border-l-2 border-gold-500/40 pl-3">{p.reaction}</div>
-      )}
+    <div className="bg-white dark:bg-zinc-900 rounded border hr p-3 fade-in">
+      <div className="text-[11px] text-stone-500 dark:text-stone-400 mb-2">{p.persona}</div>
+      {p.reaction && <div className="text-[13px] font-serif italic text-stone-700 dark:text-stone-300 mb-2 border-l-2 hr pl-3">{p.reaction}</div>}
       {p.questions?.length > 0 && (
-        <div className="text-xs text-ink-300 mb-2">
-          <div className="text-[10px] uppercase tracking-wider text-ink-500 mb-1">{t("questions")}</div>
+        <div className="text-xs text-stone-700 dark:text-stone-300 mb-2">
+          <div className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">{t("questions")}</div>
           <ul className="space-y-1">
-            {p.questions.map((q,i)=><li key={i} className="flex gap-1.5"><span className="text-gold-400">?</span>{q}</li>)}
+            {p.questions.map((q,i)=><li key={i} className="flex gap-1.5"><span className="text-stone-400">·</span>{q}</li>)}
           </ul>
         </div>
       )}
-      <div className="flex items-center gap-2 text-xs">
-        <span className={`chip ${p.wouldContinue ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`}>
-          {p.wouldContinue ? '✓' : '✗'} {t("wouldContinue")}
+      <div className="flex items-center gap-2 text-[11px]">
+        <span className={`chip border ${p.wouldContinue ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900'}`}>
+          {p.wouldContinue ? '✓' : '×'} {t("wouldContinue")}
         </span>
-        {p.why && <span className="text-ink-400 italic flex-1">{p.why}</span>}
+        {p.why && <span className="text-stone-500 dark:text-stone-400 italic flex-1">{p.why}</span>}
       </div>
     </div>
   );
 }
 
-/* ============================================================
-   AgentHook
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentHook() {
-  const { t, activeChapter, dispatch } = useContext(StoreCtx);
+  const { activeChapter, dispatch } = useContext(StoreCtx);
   const { run, stop, running, streaming, error, cached } = useAgent("hook");
 
   const applyAlt = (text) => {
@@ -1482,25 +1542,21 @@ function AgentHook() {
 
   return (
     <div className="p-4 space-y-3 fade-in">
-      <RunBar running={running} stop={stop} run={()=>run({})} text={t("runAgent")} />
+      <RunBar running={running} stop={stop} run={()=>run({})} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <pre className="text-xs text-ink-400 font-mono whitespace-pre-wrap stream-cursor">{streaming.slice(-1200)}</pre>}
+      {streaming && <StreamingBox text={streaming} />}
       {!streaming && cached && (
         <div className="space-y-3 fade-in">
           {cached._raw && !cached.alternatives && <RawFallback raw={cached._raw} />}
-          {cached.diagnosis && (
-            <div className="bg-ink-800/40 rounded-lg p-3 text-sm font-serif italic text-ink-200 border-l-2 border-gold-500/50">
-              {cached.diagnosis}
-            </div>
-          )}
+          {cached.diagnosis && <div className="text-sm font-serif italic text-stone-700 dark:text-stone-300 border-l-2 hr pl-3">{cached.diagnosis}</div>}
           {cached.alternatives?.map((alt, i) => (
-            <div key={i} className="bg-ink-800/40 rounded-lg p-3 border border-ink-700 fade-in">
+            <div key={i} className="bg-white dark:bg-zinc-900 rounded border hr p-3 fade-in">
               <div className="flex items-center justify-between mb-2">
-                <div className="text-xs text-gold-300 font-medium">✦ {alt.label}</div>
-                <button onClick={()=>applyAlt(alt.text)} className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25">↶ Приложи</button>
+                <div className="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium">{alt.label}</div>
+                <button onClick={()=>applyAlt(alt.text)} className="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700">Apply</button>
               </div>
-              <div className="text-sm font-serif text-ink-100 mb-2 whitespace-pre-wrap">{alt.text}</div>
-              <div className="text-xs text-ink-500 italic">↳ {alt.rationale}</div>
+              <div className="text-[13px] font-serif text-stone-900 dark:text-stone-100 mb-2 whitespace-pre-wrap">{alt.text}</div>
+              <div className="text-[11px] text-stone-500 dark:text-stone-400 italic">{alt.rationale}</div>
             </div>
           ))}
         </div>
@@ -1510,46 +1566,39 @@ function AgentHook() {
   );
 }
 
-/* ============================================================
-   AgentContinuity
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentContinuity() {
-  const { t } = useContext(StoreCtx);
   const { run, stop, running, streaming, error, cached } = useAgent("continuity");
   return (
     <div className="p-4 space-y-3 fade-in">
-      <RunBar running={running} stop={stop} run={()=>run({})} text={t("runAgent")} />
+      <RunBar running={running} stop={stop} run={()=>run({})} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <pre className="text-xs text-ink-400 font-mono whitespace-pre-wrap stream-cursor">{streaming.slice(-1200)}</pre>}
+      {streaming && <StreamingBox text={streaming} />}
       {!streaming && cached && (
         <div className="space-y-3 fade-in">
           {cached._raw && !cached.issues && <RawFallback raw={cached._raw} />}
           {cached.issues?.length > 0 && (
-            <Section title={`${cached.issues.length} въпроса`} accent="gold">
+            <Section title="Issues">
               <ul className="space-y-2">
                 {cached.issues.map((it, i) => (
-                  <li key={i} className="text-sm">
-                    <span className="chip bg-rose-500/15 text-rose-300 mr-2">{it.type}</span>
-                    <span className="text-ink-200">{it.what}</span>
-                    {it.evidence && <div className="text-xs text-ink-500 italic mt-0.5">↳ "{it.evidence}"</div>}
-                    {it.conflict && <div className="text-xs text-gold-300 mt-0.5">⚠ {it.conflict}</div>}
+                  <li key={i} className="text-[13px]">
+                    <span className="chip border bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900 mr-2">{it.type}</span>
+                    <span className="text-stone-900 dark:text-stone-100">{it.what}</span>
+                    {it.evidence && <div className="text-[11px] text-stone-500 dark:text-stone-400 italic mt-0.5">"{it.evidence}"</div>}
+                    {it.conflict && <div className="text-[11px] text-amber-700 dark:text-amber-400 mt-0.5">⚠ {it.conflict}</div>}
                   </li>
                 ))}
               </ul>
             </Section>
           )}
           {cached.openLoops?.length > 0 && (
-            <Section title="Open loops" accent="gold">
-              <ul className="space-y-1">
-                {cached.openLoops.map((l, i) => <li key={i} className="text-sm text-ink-200">→ {l}</li>)}
-              </ul>
+            <Section title="Open loops">
+              <ul className="space-y-1">{cached.openLoops.map((l, i) => <li key={i} className="text-[13px] text-stone-700 dark:text-stone-300">→ {l}</li>)}</ul>
             </Section>
           )}
           {cached.motifs?.length > 0 && (
-            <Section title="Motifs" accent="emerald">
-              <ul className="space-y-1">
-                {cached.motifs.map((m, i) => <li key={i} className="text-sm text-ink-200">✦ {m}</li>)}
-              </ul>
+            <Section title="Motifs">
+              <ul className="space-y-1">{cached.motifs.map((m, i) => <li key={i} className="text-[13px] text-stone-700 dark:text-stone-300">· {m}</li>)}</ul>
             </Section>
           )}
         </div>
@@ -1559,9 +1608,7 @@ function AgentContinuity() {
   );
 }
 
-/* ============================================================
-   AgentMarketing — 4 sub-tools
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentMarketing() {
   const { t, state, dispatch, activeBook } = useContext(StoreCtx);
   const [kind, setKind] = useState("backCover");
@@ -1569,56 +1616,43 @@ function AgentMarketing() {
   const [streaming, setStreaming] = useState("");
   const [error, setError] = useState("");
   const abortRef = useRef(null);
-
   const value = activeBook?.marketing?.[kind] || "";
 
   const run = async () => {
-    if (!state.settings.apiKey) { setError("Няма API ключ."); return; }
+    if (!state.settings.apiKeys[state.settings.activeProvider]) { setError("No API key."); return; }
     setRunning(true); setError(""); setStreaming("");
-    const controller = new AbortController();
-    abortRef.current = controller;
+    const controller = new AbortController(); abortRef.current = controller;
     try {
       const { sys, user } = AGENT_PROMPTS.marketing({ lang: state.settings.language, book: activeBook, kind });
       let raw = "";
-      for await (const ev of streamClaude({
-        apiKey: state.settings.apiKey, model: state.settings.model,
-        system: sys, user, signal: controller.signal, maxTokens: 3000
-      })) {
+      for await (const ev of streamLLM({ settings: state.settings, system: sys, user, signal: controller.signal, maxTokens: 3000 })) {
         if (ev.type === "text") { raw += ev.text; setStreaming(raw); }
       }
       dispatch({ type:"UPDATE_BOOK", id: activeBook.id, patch: { marketing: { ...activeBook.marketing, [kind]: raw } } });
       setStreaming("");
-    } catch (e) {
-      if (e.name !== "AbortError") setError(e.message);
-    } finally { setRunning(false); }
+    } catch (e) { if (e.name !== "AbortError") setError(e.message); }
+    finally { setRunning(false); }
   };
 
-  const tabs = [
-    ["backCover", t("backCover")],
-    ["social",    t("socialMedia")],
-    ["prPitch",   t("prPitch")],
-    ["amazonSeo", t("amazonSeo")],
-  ];
+  const tabs = [["backCover", t("backCover")], ["social", t("socialMedia")], ["prPitch", t("prPitch")], ["amazonSeo", t("amazonSeo")]];
 
   return (
     <div className="p-4 space-y-3 fade-in">
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap gap-1 text-[11px]">
         {tabs.map(([k, lbl]) => (
           <button key={k} onClick={()=>setKind(k)}
-            className={`text-xs px-2.5 py-1 rounded ${kind===k?'bg-gold-500/15 text-gold-200':'text-ink-400 hover:text-ink-200'}`}>{lbl}</button>
+            className={`px-2 py-0.5 rounded ${kind===k?'bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900':'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'}`}>{lbl}</button>
         ))}
       </div>
-      <RunBar running={running} stop={()=>abortRef.current?.abort()} run={run} text={t("runAgent")} />
+      <RunBar running={running} stop={()=>abortRef.current?.abort()} run={run} />
       {error && <ErrorBox msg={error} />}
-      {streaming && <div className="markdown text-sm bg-ink-800/40 rounded-lg p-3 max-h-[50vh] overflow-y-auto scroll-thin stream-cursor"
+      {streaming && <div className="markdown text-sm bg-white dark:bg-zinc-900 rounded border hr p-3 max-h-[50vh] overflow-y-auto scroll-thin stream-cursor"
                        dangerouslySetInnerHTML={{__html: mdToHtml(streaming)}} />}
       {!streaming && value && (
         <div>
-          <div className="markdown text-sm bg-ink-800/40 rounded-lg p-3 max-h-[50vh] overflow-y-auto scroll-thin"
+          <div className="markdown text-sm bg-white dark:bg-zinc-900 rounded border hr p-3 max-h-[50vh] overflow-y-auto scroll-thin"
                dangerouslySetInnerHTML={{__html: mdToHtml(value)}} />
-          <div className="mt-2 flex gap-2">
-            <CopyButton text={value} />
-          </div>
+          <div className="mt-2"><CopyButton text={value} /></div>
         </div>
       )}
       {!streaming && !value && !error && <Empty />}
@@ -1626,9 +1660,7 @@ function AgentMarketing() {
   );
 }
 
-/* ============================================================
-   AgentCustom — free-form ask
-============================================================ */
+/* ----------------------------------------------------------- */
 function AgentCustom() {
   const { t, state, activeChapter, activeBook } = useContext(StoreCtx);
   const [question, setQuestion] = useState("");
@@ -1639,16 +1671,13 @@ function AgentCustom() {
 
   const run = async () => {
     if (!question.trim()) return;
-    if (!state.settings.apiKey) { setError("Няма API ключ."); return; }
+    if (!state.settings.apiKeys[state.settings.activeProvider]) { setError("No API key."); return; }
     setRunning(true); setError(""); setOut("");
     const controller = new AbortController(); abortRef.current = controller;
     try {
       const { sys, user } = AGENT_PROMPTS.custom({ lang: state.settings.language, book: activeBook, chapter: activeChapter, question });
       let raw = "";
-      for await (const ev of streamClaude({
-        apiKey: state.settings.apiKey, model: state.settings.model,
-        system: sys, user, signal: controller.signal, maxTokens: 2000
-      })) {
+      for await (const ev of streamLLM({ settings: state.settings, system: sys, user, signal: controller.signal, maxTokens: 2000 })) {
         if (ev.type === "text") { raw += ev.text; setOut(raw); }
       }
     } catch (e) { if (e.name !== "AbortError") setError(e.message); }
@@ -1658,11 +1687,11 @@ function AgentCustom() {
   return (
     <div className="p-4 space-y-3 fade-in">
       <textarea value={question} onChange={(e)=>setQuestion(e.target.value)}
-        className="w-full bg-ink-800/60 rounded-lg p-2 text-sm focus:outline-none focus:ring-1 focus:ring-gold-500/50 resize-none"
+        className="w-full bg-white dark:bg-zinc-900 rounded border hr px-2.5 py-2 text-sm focus:outline-none focus-line resize-none"
         rows={3} placeholder={t("customAgentPlaceholder")} />
-      <RunBar running={running} stop={()=>abortRef.current?.abort()} run={run} text={t("runAgent")} />
+      <RunBar running={running} stop={()=>abortRef.current?.abort()} run={run} />
       {error && <ErrorBox msg={error} />}
-      {out && <div className="markdown text-sm bg-ink-800/40 rounded-lg p-3 max-h-[50vh] overflow-y-auto scroll-thin stream-cursor"
+      {out && <div className="markdown text-sm bg-white dark:bg-zinc-900 rounded border hr p-3 max-h-[50vh] overflow-y-auto scroll-thin stream-cursor"
                    dangerouslySetInnerHTML={{__html: mdToHtml(out)}} />}
     </div>
   );
@@ -1671,16 +1700,16 @@ function AgentCustom() {
 /* ============================================================
    Shared mini-components
 ============================================================ */
-function RunBar({ running, stop, run, text }) {
+function RunBar({ running, stop, run }) {
   const { t } = useContext(StoreCtx);
   return (
     <div className="flex items-center gap-2">
       {!running ? (
-        <button onClick={run} className="px-3 py-1.5 rounded-md bg-gold-500/20 hover:bg-gold-500/30 text-gold-100 text-sm font-medium border border-gold-500/40 transition flex items-center gap-2">
-          ▶ {text}
+        <button onClick={run} className="px-3 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-xs font-medium hover:opacity-90 transition flex items-center gap-1.5">
+          <Icon name="play" className="w-3 h-3" /> {t("runAgent")}
         </button>
       ) : (
-        <button onClick={stop} className="px-3 py-1.5 rounded-md bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 text-sm border border-rose-500/40 flex items-center gap-2">
+        <button onClick={stop} className="px-3 py-1.5 rounded border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-1.5">
           <span className="blink">●</span> {t("running")}
         </button>
       )}
@@ -1688,17 +1717,21 @@ function RunBar({ running, stop, run, text }) {
   );
 }
 
+function StreamingBox({ text }) {
+  return <div className="text-xs text-stone-600 dark:text-stone-400 font-mono whitespace-pre-wrap stream-cursor bg-stone-50 dark:bg-zinc-900 rounded border hr p-2 max-h-[40vh] overflow-y-auto scroll-thin">{text.slice(-1500)}</div>;
+}
+
 function ErrorBox({ msg }) {
-  return <div className="bg-rose-500/10 border border-rose-500/30 rounded p-2 text-xs text-rose-200 font-mono whitespace-pre-wrap">{msg}</div>;
+  return <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded p-2 text-xs text-rose-700 dark:text-rose-300 font-mono whitespace-pre-wrap">{msg}</div>;
 }
 
 function Empty() {
   const { t } = useContext(StoreCtx);
-  return <div className="text-ink-500 italic text-sm">{t("nothingYet")}</div>;
+  return <div className="text-stone-400 dark:text-zinc-600 italic text-sm">{t("nothingYet")}</div>;
 }
 
 function RawFallback({ raw }) {
-  return <pre className="text-xs text-ink-300 font-mono whitespace-pre-wrap bg-ink-800/40 rounded p-2 max-h-[40vh] overflow-y-auto scroll-thin">{raw}</pre>;
+  return <pre className="text-xs text-stone-700 dark:text-stone-300 font-mono whitespace-pre-wrap bg-stone-50 dark:bg-zinc-900 rounded border hr p-2 max-h-[40vh] overflow-y-auto scroll-thin">{raw}</pre>;
 }
 
 function CopyButton({ text }) {
@@ -1706,72 +1739,132 @@ function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
   return (
     <button onClick={()=>{ navigator.clipboard.writeText(text); setCopied(true); setTimeout(()=>setCopied(false), 1200); }}
-      className="text-xs px-2 py-1 rounded bg-ink-700 hover:bg-ink-600 text-ink-200">
-      {copied ? `✓ ${t("copied")}` : `⧉ ${t("copyToClipboard")}`}
+      className="text-[11px] px-2 py-1 rounded border hr text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1.5">
+      <Icon name="copy" className="w-3 h-3" /> {copied ? t("copied") : t("copyToClipboard")}
     </button>
   );
 }
 
 /* ============================================================
-   Settings Modal
+   Settings Modal — multi-provider
 ============================================================ */
 function SettingsModal({ onClose }) {
   const { state, dispatch, t } = useContext(StoreCtx);
-  const [apiKey, setApiKey] = useState(state.settings.apiKey);
-  const [model, setModel]   = useState(state.settings.model);
-  const [lang, setLang]     = useState(state.settings.language);
+  const [s, setS] = useState(state.settings);
+  const setProvider = (p) => setS({ ...s, activeProvider: p });
+  const setKey = (p, k) => setS({ ...s, apiKeys: { ...s.apiKeys, [p]: k } });
+  const setModel = (p, m) => setS({ ...s, models: { ...s.models, [p]: m } });
 
   const save = () => {
-    dispatch({ type:"SET_SETTINGS", patch: { apiKey: apiKey.trim(), model, language: lang }});
+    dispatch({ type:"SET_SETTINGS", patch: s });
     onClose();
   };
 
+  const lang = s.language;
+
   return (
-    <Modal onClose={onClose}>
-      <h2 className="font-serif text-xl mb-4 text-gold-200">{t("settings")}</h2>
-      <div className="space-y-4">
-        <Field label={t("apiKey")} hint={t("apiKeyHelp")}>
-          <input type="password" value={apiKey} onChange={(e)=>setApiKey(e.target.value)}
-            className="w-full bg-ink-800 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-gold-500/50"
-            placeholder="sk-ant-..." />
-        </Field>
-        <Field label={t("model")}>
-          <select value={model} onChange={(e)=>setModel(e.target.value)}
-            className="w-full bg-ink-800 rounded px-3 py-2 text-sm">
-            <option value="claude-opus-4-7">Claude Opus 4.7 (most capable)</option>
-            <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (balanced)</option>
-            <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (fast)</option>
-          </select>
-        </Field>
+    <Modal onClose={onClose} wide>
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <h2 className="font-serif text-xl text-stone-900 dark:text-stone-100">{t("settings")}</h2>
+          <div className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{t("apiKeyHelp")}</div>
+        </div>
+        <button onClick={onClose} className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"><Icon name="x"/></button>
+      </div>
+
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5">
         <Field label={t("language")}>
-          <div className="flex gap-2">
-            <button onClick={()=>setLang("bg")} className={`px-3 py-1.5 rounded text-sm ${lang==="bg"?'bg-gold-500/20 text-gold-100 ring-gold':'bg-ink-800 text-ink-300'}`}>Български</button>
-            <button onClick={()=>setLang("en")} className={`px-3 py-1.5 rounded text-sm ${lang==="en"?'bg-gold-500/20 text-gold-100 ring-gold':'bg-ink-800 text-ink-300'}`}>English</button>
-          </div>
+          <SegBtn options={[["bg","Български"],["en","English"]]} value={s.language} onChange={(v)=>setS({...s, language: v})}/>
+        </Field>
+        <Field label={t("theme")}>
+          <SegBtn options={[["light",t("light")],["dark",t("dark")]]} value={s.theme} onChange={(v)=>setS({...s, theme: v})}/>
         </Field>
       </div>
+
+      <div className="mt-6">
+        <div className="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2 font-medium flex items-center gap-2">
+          <Icon name="key" className="w-3 h-3"/> {t("activeProvider")}
+        </div>
+        <div className="grid grid-cols-4 gap-1.5 mb-4">
+          {Object.entries(PROVIDERS).map(([id, p]) => {
+            const active = s.activeProvider === id;
+            const hasKey = !!s.apiKeys[id];
+            return (
+              <button key={id} onClick={()=>setProvider(id)}
+                className={`px-3 py-2 rounded border text-sm transition flex items-center justify-between ${active ? 'border-stone-900 dark:border-stone-100 bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900' : 'hr text-stone-700 dark:text-stone-300 hover:border-stone-400 dark:hover:border-zinc-600'}`}>
+                <span>{p.label}</span>
+                {hasKey && <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-stone-50 dark:bg-stone-900' : 'bg-emerald-500'}`}></span>}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="space-y-5">
+        {Object.entries(PROVIDERS).map(([id, p]) => {
+          const isActive = s.activeProvider === id;
+          return (
+            <div key={id} className={`rounded-lg border ${isActive ? 'border-stone-900 dark:border-stone-100' : 'hr'} p-4`}>
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <div className="text-sm font-medium text-stone-900 dark:text-stone-100">{p.label}</div>
+                  {isActive && <span className="chip bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-[10px]">active</span>}
+                </div>
+                <a href={p.keyUrl} target="_blank" rel="noreferrer" className="text-[11px] text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 underline-offset-2 hover:underline">{p.keyHelp[lang]}</a>
+              </div>
+              <input type="password" value={s.apiKeys[id] || ""} onChange={(e)=>setKey(id, e.target.value)}
+                placeholder={p.keyHint}
+                className="w-full bg-stone-50 dark:bg-zinc-900 rounded border hr px-3 py-1.5 text-sm font-mono focus:outline-none focus-line"/>
+              <div className="mt-2">
+                <select value={s.models[id]} onChange={(e)=>setModel(id, e.target.value)}
+                  className="w-full bg-stone-50 dark:bg-zinc-900 rounded border hr px-3 py-1.5 text-sm focus:outline-none focus-line">
+                  {p.models.map(m => <option key={m.id} value={m.id} className="bg-white dark:bg-zinc-900">{m.label} — {m.id}</option>)}
+                  <option value={s.models[id]} disabled hidden>{s.models[id]}</option>
+                </select>
+                <input value={s.models[id]} onChange={(e)=>setModel(id, e.target.value)}
+                  placeholder={t("customModel")}
+                  className="w-full mt-1.5 bg-transparent text-[11px] text-stone-500 dark:text-stone-400 font-mono focus:outline-none focus-line border-b hr py-1"/>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
       <div className="mt-6 flex gap-2 justify-end">
-        <button onClick={onClose} className="px-3 py-1.5 rounded text-sm text-ink-400 hover:text-ink-200">Cancel</button>
-        <button onClick={save} className="px-4 py-1.5 rounded bg-gold-500/30 hover:bg-gold-500/50 text-gold-50 text-sm font-medium">{t("save")}</button>
+        <button onClick={onClose} className="px-3 py-1.5 rounded text-sm text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100">Cancel</button>
+        <button onClick={save} className="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:opacity-90">{t("save")}</button>
       </div>
     </Modal>
+  );
+}
+
+function SegBtn({ options, value, onChange }) {
+  return (
+    <div className="inline-flex border hr rounded overflow-hidden">
+      {options.map(([v, lbl]) => (
+        <button key={v} onClick={()=>onChange(v)}
+          className={`px-3 py-1 text-sm transition ${value===v ? 'bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800'}`}>
+          {lbl}
+        </button>
+      ))}
+    </div>
   );
 }
 
 function Field({ label, hint, children }) {
   return (
     <div>
-      <label className="text-xs uppercase tracking-wider text-gold-300/80 block mb-1.5">{label}</label>
+      <div className="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5 font-medium">{label}</div>
       {children}
-      {hint && <div className="text-[11px] text-ink-500 mt-1 italic">{hint}</div>}
+      {hint && <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-1 italic">{hint}</div>}
     </div>
   );
 }
 
-function Modal({ children, onClose }) {
+function Modal({ children, onClose, wide=false }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm fade-in" onClick={onClose}>
-      <div onClick={(e)=>e.stopPropagation()} className="bg-ink-900 border border-ink-700 rounded-2xl p-6 max-w-2xl w-full max-h-[85vh] overflow-y-auto scroll-thin glow-gold">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 dark:bg-black/70 backdrop-blur-sm fade-in" onClick={onClose}>
+      <div onClick={(e)=>e.stopPropagation()} className={`bg-white dark:bg-zinc-950 border hr rounded-lg p-6 w-full ${wide?'max-w-3xl':'max-w-xl'} max-h-[88vh] overflow-y-auto scroll-thin shadow-2xl shadow-stone-900/10 dark:shadow-black/50`}>
         {children}
       </div>
     </div>
@@ -1779,27 +1872,29 @@ function Modal({ children, onClose }) {
 }
 
 /* ============================================================
-   Setup Gate (first-run if no API key)
+   Setup Gate
 ============================================================ */
 function SetupGate({ onOpen }) {
   const { t } = useContext(StoreCtx);
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink-950/80 backdrop-blur-sm">
-      <div className="text-center max-w-lg p-8">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-3xl text-ink-950 font-serif font-bold mb-4 shadow-2xl shadow-gold-700/40">К</div>
-        <h1 className="font-serif text-3xl text-gold-100 mb-2">{t("setupTitle")}</h1>
-        <p className="font-serif italic text-ink-300 mb-6">{t("setupBlurb")}</p>
-        <button onClick={onOpen} className="px-6 py-2.5 rounded-lg bg-gold-500/30 hover:bg-gold-500/50 text-gold-50 font-medium border border-gold-500/50">
-          {t("start")} →
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-white/85 dark:bg-zinc-950/85 backdrop-blur-sm">
+      <div className="text-center max-w-md p-8">
+        <div className="w-12 h-12 mx-auto rounded-lg bg-stone-900 dark:bg-stone-100 flex items-center justify-center mb-5">
+          <Icon name="feather" className="w-6 h-6 text-stone-50 dark:text-stone-900" strokeWidth={1.5}/>
+        </div>
+        <h1 className="font-serif text-2xl text-stone-900 dark:text-stone-100 tracking-tight mb-2">{t("setupTitle")}</h1>
+        <p className="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">{t("setupBlurb")}</p>
+        <button onClick={onOpen} className="px-5 py-2 rounded bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:opacity-90">
+          {t("start")}
         </button>
-        <div className="mt-8 text-xs text-ink-500 italic font-serif">"{t("welcomeQuote")}"</div>
+        <div className="mt-10 text-[11px] text-stone-400 dark:text-stone-500 italic font-serif">{t("welcomeQuote")}</div>
       </div>
     </div>
   );
 }
 
 /* ============================================================
-   Workflow Modal — the 6-step protocol with free-write timer
+   Workflow Modal
 ============================================================ */
 function WorkflowModal({ onClose }) {
   const { state, t, activeChapter, dispatch } = useContext(StoreCtx);
@@ -1820,46 +1915,39 @@ function WorkflowModal({ onClose }) {
     const arr = FREEWRITE_PROMPTS[state.settings.language];
     setPrompt(arr[Math.floor(Math.random()*arr.length)]);
   };
-
   const fmt = (s) => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-
   const steps = t("workflowSteps");
 
   return (
-    <Modal onClose={onClose}>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="font-serif text-xl text-gold-200">✦ {t("workflow")}</h2>
-        <button onClick={onClose} className="text-ink-400 hover:text-ink-200 text-sm">{t("closePanel")} ✕</button>
+    <Modal onClose={onClose} wide>
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="font-serif text-xl text-stone-900 dark:text-stone-100">{t("workflow")}</h2>
+        <button onClick={onClose} className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"><Icon name="x"/></button>
       </div>
 
-      <div className="flex items-center gap-1 mb-4">
+      <div className="grid grid-cols-6 gap-1.5 mb-6">
         {steps.map((s, i) => (
           <button key={i} onClick={()=>setStep(i+1)}
-            className={`flex-1 text-[10px] uppercase tracking-wider py-2 px-1 rounded transition ${step===i+1?'bg-gold-500/20 text-gold-100 ring-gold':'bg-ink-800/60 text-ink-400 hover:text-ink-200'}`}>
-            <div className="font-bold text-base mb-0.5">{i+1}</div>{s}
+            className={`text-[10px] uppercase tracking-wider py-3 px-2 rounded border transition ${step===i+1?'border-stone-900 dark:border-stone-100 bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900':'hr text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'}`}>
+            <div className="text-base font-medium font-serif mb-0.5 normal-case tracking-normal">{i+1}</div>{s}
           </button>
         ))}
       </div>
-      <div className="gold-rule mb-5"></div>
 
       {step === 1 && (
         <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Свободно писане 15 минути — сетивно, конкретно, без редакция, без преценка. Пиши в раздела "{t("rawNotes")}" на главата.
+          <div className="text-sm text-stone-700 dark:text-stone-300 font-serif italic">15 минути свободно писане — сетивно, конкретно, без редакция.</div>
+          <div className="bg-stone-50 dark:bg-zinc-900 border hr rounded p-4">
+            <div className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">{t("promptIdea")}</div>
+            <div className="font-serif text-lg text-stone-900 dark:text-stone-100">{prompt}</div>
           </div>
-          <div className="bg-gold-500/10 border border-gold-500/30 rounded-lg p-4">
-            <div className="text-[10px] uppercase tracking-wider text-gold-400 mb-1">{t("promptIdea")}</div>
-            <div className="font-serif text-lg text-gold-100">{prompt}</div>
-          </div>
-          <div className="flex items-center gap-3">
+          <div>
             {!timing ? (
-              <button onClick={startTimer} className="px-4 py-2 rounded-md bg-gold-500/20 hover:bg-gold-500/30 text-gold-100 border border-gold-500/40">
-                ⏱ {t("freeWriteStart")}
-              </button>
+              <button onClick={startTimer} className="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm flex items-center gap-2"><Icon name="clock" className="w-3.5 h-3.5"/>{t("freeWriteStart")}</button>
             ) : (
               <div className="flex items-center gap-3">
-                <div className="text-3xl font-mono text-gold-300">{fmt(secs)}</div>
-                <button onClick={()=>setTiming(false)} className="text-xs text-ink-400 hover:text-rose-300">{t("stop")}</button>
+                <div className="text-3xl font-mono text-stone-900 dark:text-stone-100 tabular-nums">{fmt(secs)}</div>
+                <button onClick={()=>setTiming(false)} className="text-xs text-stone-500 hover:text-rose-600">{t("stop")}</button>
               </div>
             )}
           </div>
@@ -1867,65 +1955,31 @@ function WorkflowModal({ onClose }) {
       )}
       {step === 2 && (
         <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Намери ЕДИН образ който ще носи цялата глава. Не описание. Конкретен предмет, жест или сцена.
-          </div>
+          <div className="text-sm text-stone-700 dark:text-stone-300 font-serif italic">Намери ЕДИН образ който ще носи цялата глава. Конкретен предмет, жест, сцена.</div>
           <input
             value={activeChapter?.keyImage || ""}
             onChange={(e) => activeChapter && dispatch({ type:"UPDATE_CHAPTER", id: activeChapter.id, patch: { keyImage: e.target.value }})}
-            className="w-full bg-ink-800 rounded-lg px-4 py-3 font-serif text-lg italic focus:outline-none focus:ring-1 focus:ring-gold-500/50"
-            placeholder="✦ Ключовият образ…"
+            className="w-full bg-stone-50 dark:bg-zinc-900 rounded border hr px-3 py-2 font-serif text-base italic focus:outline-none focus-line"
+            placeholder="…"
           />
-          <div className="text-xs text-ink-500 italic">Примери: муха над лицето · камък в долина · телефон който звъни</div>
+          <div className="text-[11px] text-stone-500 dark:text-stone-400 italic">муха над лицето · камък в долина · телефон който звъни</div>
         </div>
       )}
-      {step === 3 && (
-        <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Започни in medias res. Първото изречение трябва да въвлече без обяснение. Използвай "Hook Optimizer" агента в дясно.
-          </div>
-          <div className="bg-ink-800/40 rounded p-3 text-xs text-ink-400">
-            → Стартирай Hook Optimizer от десния панел за 3 алтернативни отваряния.
-          </div>
-        </div>
-      )}
-      {step === 4 && (
-        <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Сетивно. Конкретно. Никакви абстракции. Разгърни от ключовия образ.
-          </div>
-          <div className="bg-ink-800/40 rounded p-3 text-xs text-ink-400">
-            → Пиши в раздела "{t("draft")}" на главата. Сетивен метър отгоре ще ти показва плътността.
-          </div>
-        </div>
-      )}
-      {step === 5 && (
-        <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Структура · дъга · трансформация. Стартирай Developmental Editor с дълбочина "Дълбок редакционен".
-          </div>
-          <div className="bg-ink-800/40 rounded p-3 text-xs text-ink-400">
-            → Десен панел → Редактор · Структура → Дълбок редакционен.
-          </div>
-        </div>
-      )}
-      {step === 6 && (
-        <div className="space-y-3">
-          <div className="text-sm text-ink-300 font-serif italic">
-            Прочети на глас. Стартирай Beta Reader за трите персони — последна емоционална проверка.
-          </div>
-          <div className="bg-ink-800/40 rounded p-3 text-xs text-ink-400">
-            → Десен панел → Бета Читател.
-          </div>
-        </div>
-      )}
+      {step === 3 && <Hint>In medias res. Първото изречение въвлича без обяснение. Стартирай <b>Hook Optimizer</b> в десния панел.</Hint>}
+      {step === 4 && <Hint>Сетивно. Конкретно. Без абстракции. Метърът отгоре показва плътността.</Hint>}
+      {step === 5 && <Hint>Структура · дъга · трансформация. Стартирай <b>Editor</b> с дълбочина "Дълбоко".</Hint>}
+      {step === 6 && <Hint>Прочети на глас. Стартирай <b>Readers</b> — последна емоционална проверка.</Hint>}
 
-      <div className="mt-6 flex justify-between">
-        <button onClick={()=>setStep(s=>Math.max(1,s-1))} disabled={step===1} className="text-sm text-ink-400 disabled:opacity-30 hover:text-ink-200">← Назад</button>
-        <button onClick={()=>setStep(s=>Math.min(6,s+1))} disabled={step===6} className="text-sm text-gold-300 disabled:opacity-30">Напред →</button>
+      <div className="mt-6 flex justify-between text-sm">
+        <button onClick={()=>setStep(s=>Math.max(1,s-1))} disabled={step===1} className="text-stone-500 disabled:opacity-30 hover:text-stone-900 dark:hover:text-stone-100">← Back</button>
+        <button onClick={()=>setStep(s=>Math.min(6,s+1))} disabled={step===6} className="text-stone-700 dark:text-stone-300 disabled:opacity-30 hover:text-stone-900 dark:hover:text-stone-100">Next →</button>
       </div>
     </Modal>
   );
+}
+
+function Hint({ children }) {
+  return <div className="bg-stone-50 dark:bg-zinc-900 border hr rounded p-4 text-sm text-stone-700 dark:text-stone-300 font-serif italic" dangerouslySetInnerHTML={typeof children === "string" ? null : undefined}>{children}</div>;
 }
 
 /* ============================================================
@@ -1959,15 +2013,18 @@ function ExportModal({ onClose }) {
 
   return (
     <Modal onClose={onClose}>
-      <h2 className="font-serif text-xl mb-4 text-gold-200">↓ {t("export")}</h2>
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="font-serif text-xl text-stone-900 dark:text-stone-100">{t("export")}</h2>
+        <button onClick={onClose} className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"><Icon name="x"/></button>
+      </div>
       <div className="space-y-2">
-        <button onClick={exportChapter} disabled={!activeChapter} className="w-full text-left px-4 py-3 rounded-lg bg-ink-800 hover:bg-ink-700 disabled:opacity-40 transition">
-          <div className="text-sm font-medium text-gold-200">{t("exportMd")}</div>
-          <div className="text-xs text-ink-400 mt-0.5">{activeChapter?.title || "—"}</div>
+        <button onClick={exportChapter} disabled={!activeChapter} className="w-full text-left px-4 py-3 rounded border hr hover:border-stone-400 dark:hover:border-zinc-600 hover:bg-stone-50 dark:hover:bg-zinc-900 disabled:opacity-40 transition">
+          <div className="text-sm text-stone-900 dark:text-stone-100">{t("exportMd")}</div>
+          <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">{activeChapter?.title || "—"}</div>
         </button>
-        <button onClick={exportBook} disabled={!activeBook} className="w-full text-left px-4 py-3 rounded-lg bg-ink-800 hover:bg-ink-700 disabled:opacity-40 transition">
-          <div className="text-sm font-medium text-gold-200">{t("exportManuscript")}</div>
-          <div className="text-xs text-ink-400 mt-0.5">{activeBook?.title} · {activeBook?.chapters.length} глави</div>
+        <button onClick={exportBook} disabled={!activeBook} className="w-full text-left px-4 py-3 rounded border hr hover:border-stone-400 dark:hover:border-zinc-600 hover:bg-stone-50 dark:hover:bg-zinc-900 disabled:opacity-40 transition">
+          <div className="text-sm text-stone-900 dark:text-stone-100">{t("exportManuscript")}</div>
+          <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">{activeBook?.title} · {activeBook?.chapters.length} chapters</div>
         </button>
       </div>
     </Modal>
